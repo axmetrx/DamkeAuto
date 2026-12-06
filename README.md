@@ -57,7 +57,7 @@ npm run preview          # проверка сборки (Service Worker раб�
 
 ## Бэкенд (Supabase)
 
-Проект Supabase ``qdkpasxmfjblikcxykur`. Ключи лежат в `.env.local` (в git не попадает, образец — `.env.example`):
+Проект Supabase `qdkpasxmfjblikcxykur`. Ключи лежат в `.env.local` (в git не попадает, образец — `.env.example`):
 
 ```
 VITE_SUPABASE_URL=https://qdkpasxmfjblikcxykur.supabase.co
