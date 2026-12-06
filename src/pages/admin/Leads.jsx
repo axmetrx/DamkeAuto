@@ -70,7 +70,7 @@ export default function Leads() {
               <article key={lead.id} className={`lead card lead--${lead.status}`} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <div className="lead__head">
                   <span className={`tag ${lead.tariff === 'commission' ? 'tag--blue' : ''}`}>
-                    <Icon name={lead.tariff === 'commission' ? 'key' : 'video'} size={13} />
+                    <Icon name={lead.tariff === 'commission' ? 'tag' : 'video'} size={13} />
                     {TARIFFS[lead.tariff]?.short}
                   </span>
                   <span className={`lead__status lead__status--${lead.status}`}>{LEAD_STATUSES[lead.status]}</span>

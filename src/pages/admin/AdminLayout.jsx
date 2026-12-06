@@ -5,7 +5,7 @@ import { listLeads, logout } from '../../services/api.js';
 const TABS = [
   { path: '/admin', icon: 'car', label: 'Склад' },
   { path: '/admin/add', icon: 'plus', label: 'Добавить' },
-  { path: '/admin/posts', icon: 'sparkle', label: 'Посты' },
+  { path: '/admin/posts', icon: 'edit', label: 'Посты' },
   { path: '/admin/leads', icon: 'inbox', label: 'Заявки' },
 ];
 

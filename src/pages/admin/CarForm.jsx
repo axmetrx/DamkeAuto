@@ -292,7 +292,7 @@ export default function CarForm({ id, leadId }) {
           ))}
           <label className={`toggle toggle--amber ${form.urgent ? 'is-on' : ''}`}>
             <input type="checkbox" checked={form.urgent} onChange={(e) => set('urgent', e.target.checked)} />
-            <Icon name="bolt" size={17} /> Срочно
+            <Icon name="flag" size={17} /> Срочно
           </label>
         </div>
       </section>

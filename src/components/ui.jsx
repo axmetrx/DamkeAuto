@@ -28,7 +28,7 @@ export function CarTags({ car, compact = false }) {
   const tags = [];
   if (car.reelUrl || car.demoVideo) tags.push({ key: 'video', icon: 'video', label: 'Видеообзор', tone: 'blue' });
   if (car.deal?.exchange) tags.push({ key: 'ex', icon: 'swap', label: 'Обмен' });
-  if (car.urgent) tags.push({ key: 'urg', icon: 'bolt', label: 'Срочно', tone: 'amber' });
+  if (car.urgent) tags.push({ key: 'urg', icon: 'flag', label: 'Срочно', tone: 'amber' });
   if (!tags.length) return null;
   return (
     <div className={`tags ${compact ? 'tags--compact' : ''}`}>

@@ -16,7 +16,7 @@ export default function Contacts() {
 
   const socials = [
     s.instagram && { cls: 'social-link--ig', icon: 'instagram', label: 'Instagram', handle: `@${s.instagram}`, href: instagramUrl(s.instagram), note: 'Reels с видеообзорами' },
-    s.tiktok && { cls: 'social-link--tt', icon: 'music', label: 'TikTok', handle: `@${s.tiktok}`, href: tiktokUrl(s.tiktok), note: 'Короткие обзоры авто' },
+    s.tiktok && { cls: 'social-link--tt', icon: 'tiktok', label: 'TikTok', handle: `@${s.tiktok}`, href: tiktokUrl(s.tiktok), note: 'Короткие обзоры авто' },
     s.telegram && { cls: 'social-link--tg', icon: 'send', label: 'Telegram', handle: `@${s.telegram}`, href: telegramUrl(s.telegram), note: 'Новые машины первыми' },
   ].filter(Boolean);
 

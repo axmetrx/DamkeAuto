@@ -69,7 +69,7 @@ export function BottomNav({ path }) {
         <Icon name="grid" size={20} /> <span>Каталог</span>
       </a>
       <a href="#/sell" className={`tabbar__item ${path === '/sell' ? 'is-active' : ''}`}>
-        <Icon name="key" size={20} /> <span>Сдать авто</span>
+        <Icon name="tag" size={20} /> <span>Сдать авто</span>
       </a>
       <a
         href={waLink(settings.whatsapp, generalText)}
@@ -123,7 +123,7 @@ export function SiteFooter() {
           )}
           {s.tiktok && (
             <a href={tiktokUrl(s.tiktok)} target="_blank" rel="noopener noreferrer">
-              <Icon name="music" size={16} /> TikTok · @{s.tiktok}
+              <Icon name="tiktok" size={16} /> TikTok · @{s.tiktok}
             </a>
           )}
           {s.telegram && (

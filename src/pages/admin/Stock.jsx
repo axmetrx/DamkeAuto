@@ -162,7 +162,7 @@ export default function Stock() {
 
                 <div className="stock-item__actions">
                   <a href={`#/admin/edit/${car.id}`} className="btn btn--ghost btn--sm"><Icon name="edit" size={16} /> Изменить</a>
-                  <a href={`#/admin/posts?car=${car.id}`} className="btn btn--ghost btn--sm"><Icon name="sparkle" size={16} /> Пост</a>
+                  <a href={`#/admin/posts?car=${car.id}`} className="btn btn--ghost btn--sm"><Icon name="edit" size={16} /> Пост</a>
                   <button type="button" className="btn btn--ghost btn--sm btn--danger-text" onClick={() => remove(car)} aria-label="Удалить">
                     <Icon name="trash" size={16} />
                   </button>

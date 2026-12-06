@@ -136,7 +136,7 @@ export default function SellPage() {
     <div className="page">
       <section className="hero hero--compact">
         <div className="container">
-          <p className="hero__eyebrow"><Icon name="verified" size={15} /> Для владельцев авто</p>
+          <p className="hero__eyebrow"><Icon name="shield" size={15} /> Для владельцев авто</p>
           <h1 className="hero__title">
             Продадим вашу машину
             <span> — вы получите деньги на руки</span>
@@ -171,7 +171,7 @@ export default function SellPage() {
 
           <article className={`tariff card tariff--featured ${form.tariff === 'commission' ? 'is-selected' : ''}`}>
             <span className="tariff__ribbon">Популярно</span>
-            <div className="tariff__icon"><Icon name="key" size={24} /></div>
+            <div className="tariff__icon"><Icon name="tag" size={24} /></div>
             <h2>Продажа под ключ (Комиссия)</h2>
             <p className="tariff__price">{settings.commissionPrice}</p>
             <ul>
@@ -208,7 +208,7 @@ export default function SellPage() {
               {Object.entries(TARIFFS).map(([key, t]) => (
                 <label key={key} className={`radio-card ${form.tariff === key ? 'is-active' : ''}`}>
                   <input type="radio" name="tariff" value={key} checked={form.tariff === key} onChange={set('tariff')} />
-                  <Icon name={key === 'review' ? 'video' : 'key'} size={18} />
+                  <Icon name={key === 'review' ? 'video' : 'tag'} size={18} />
                   {t.short}
                 </label>
               ))}

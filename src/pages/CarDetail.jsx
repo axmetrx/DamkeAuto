@@ -117,7 +117,7 @@ export default function CarDetail({ id }) {
             <div className="detail__head card">
               <div className="detail__head-row">
                 <StatusBadge status={car.status} />
-                {car.urgent && !sold && <span className="tag tag--amber"><Icon name="bolt" size={13} />Срочно</span>}
+                {car.urgent && !sold && <span className="tag tag--amber"><Icon name="flag" size={13} />Срочно</span>}
               </div>
               <h1>{title}</h1>
               <p className="detail__sub">
