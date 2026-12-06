@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Icon from './Icon.jsx';
 import { Photo } from './ui.jsx';
 
@@ -106,5 +107,7 @@ export default function Gallery({ photos = [], alt, sold }) {
     </div>
   );
 
-  return full ? <div className="lightbox fade-in">{body}</div> : body;
+  // Полноэкранный просмотр выводим прямо в <body>: внутри анимированной страницы
+  // position: fixed считается от контейнера, а не от экрана, и фото «уезжает» вниз.
+  return full ? createPortal(<div className="lightbox fade-in">{body}</div>, document.body) : body;
 }

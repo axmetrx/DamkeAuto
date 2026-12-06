@@ -1,5 +1,6 @@
+import { createPortal } from 'react-dom';
 import { useState } from 'react';
-import { useInstallPrompt, useSettings } from '../hooks/index.js';
+import { installPlatform, useInstallPrompt, useSettings } from '../hooks/index.js';
 import { formatPhone } from '../utils/format.js';
 import { GREETING, instagramUrl, telLink, telegramUrl, tiktokUrl, waLink } from '../utils/links.js';
 import Icon from './Icon.jsx';
@@ -92,7 +93,7 @@ export function SiteFooter() {
 
   const onInstall = async () => {
     const r = await install();
-    if (r === 'ios') setIosHint(true);
+    if (r === 'help') setIosHint(true);
   };
 
   return (
@@ -146,45 +147,92 @@ export function SiteFooter() {
           <Icon name="lock" size={12} /> Вход для админа
         </a>
       </div>
-      {iosHint && <IosInstallSheet onClose={() => setIosHint(false)} />}
+      {iosHint && <InstallHelpSheet onClose={() => setIosHint(false)} />}
     </footer>
   );
 }
 
-export function IosInstallSheet({ onClose }) {
-  return (
+const INSTALL_STEPS = {
+  inapp: {
+    title: 'Откройте сайт в браузере',
+    steps: [
+      <>Вы открыли сайт внутри Instagram, WhatsApp или Telegram — оттуда приложение не устанавливается.</>,
+      <>Нажмите <b>«⋯»</b> или <b>«⋮»</b> в углу экрана и выберите <b>«Открыть в браузере»</b> (Chrome или Safari).</>,
+      <>В браузере снова нажмите <b>«Установить приложение»</b> внизу сайта.</>,
+    ],
+  },
+  ios: {
+    title: 'Установить на iPhone',
+    steps: [
+      <>Откройте сайт в <b>Safari</b>.</>,
+      <>Нажмите кнопку <b>«Поделиться»</b> <Icon name="share" size={16} /> внизу экрана.</>,
+      <>Выберите <b>«На экран Домой»</b> и нажмите <b>«Добавить»</b>.</>,
+    ],
+  },
+  android: {
+    title: 'Установить на Android',
+    steps: [
+      <>Откройте сайт в <b>Chrome</b>.</>,
+      <>Нажмите <b>«⋮»</b> в правом верхнем углу.</>,
+      <>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</>,
+    ],
+  },
+  desktop: {
+    title: 'Установить на компьютер',
+    steps: [
+      <>Откройте сайт в <b>Chrome</b> или <b>Edge</b>.</>,
+      <>Нажмите значок установки <Icon name="download" size={16} /> справа в адресной строке — или меню <b>«⋮»</b> / <b>«⋯»</b>.</>,
+      <>Выберите <b>«Установить Damke Avto»</b> (в Edge: «Приложения → Установить этот сайт как приложение»).</>,
+    ],
+  },
+};
+
+/** Пошаговая инструкция, если браузер не дал установить в один тап. */
+export function InstallHelpSheet({ onClose }) {
+  const [copied, setCopied] = useState(false);
+  const platform = installPlatform();
+  const { title, steps } = INSTALL_STEPS[platform];
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href.split('#')[0]);
+      setCopied(true);
+    } catch {
+      /* буфер недоступен */
+    }
+  };
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label="Установка на iPhone" onClick={(e) => e.stopPropagation()}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="sheet__handle" />
-        <h3>Установить Damke Avto на iPhone</h3>
+        <h3>{title}</h3>
         <ol className="ios-steps">
-          <li>
-            <span className="ios-steps__num">1</span>
-            Откройте сайт в <b>Safari</b> (если вы в Instagram/TikTok — нажмите «⋯» → «Открыть в браузере»).
-          </li>
-          <li>
-            <span className="ios-steps__num">2</span>
-            Нажмите кнопку <b>«Поделиться»</b> <Icon name="share" size={16} /> внизу экрана.
-          </li>
-          <li>
-            <span className="ios-steps__num">3</span>
-            Выберите <b>«На экран Домой»</b> и нажмите «Добавить».
-          </li>
+          {steps.map((step, i) => (
+            <li key={i}>
+              <span className="ios-steps__num">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
         </ol>
+        {platform === 'inapp' && (
+          <button type="button" className="btn btn--ghost btn--block" onClick={copy}>
+            <Icon name="copy" size={18} /> {copied ? 'Ссылка скопирована' : 'Скопировать ссылку на сайт'}
+          </button>
+        )}
         <button type="button" className="btn btn--primary btn--block" onClick={onClose}>Понятно</button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
 export function InstallBanner() {
-  const { canInstall, ios, install, dismiss, dismissed } = useInstallPrompt();
+  const { canInstall, install, dismiss, dismissed } = useInstallPrompt();
   const [iosHint, setIosHint] = useState(false);
   if (!canInstall || dismissed) return null;
 
   const onInstall = async () => {
     const r = await install();
-    if (r === 'ios') setIosHint(true);
+    if (r === 'help') setIosHint(true);
   };
 
   return (
@@ -196,13 +244,13 @@ export function InstallBanner() {
           <span>Новые авто — в один тап с экрана телефона</span>
         </div>
         <button type="button" className="btn btn--primary btn--sm" onClick={onInstall}>
-          {ios ? 'Как?' : 'Установить'}
+          Установить
         </button>
         <button type="button" className="icon-btn" onClick={dismiss} aria-label="Скрыть">
           <Icon name="x" size={18} />
         </button>
       </div>
-      {iosHint && <IosInstallSheet onClose={() => setIosHint(false)} />}
+      {iosHint && <InstallHelpSheet onClose={() => setIosHint(false)} />}
     </>
   );
 }

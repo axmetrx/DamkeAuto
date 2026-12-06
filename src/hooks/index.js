@@ -115,6 +115,18 @@ const isIOS = () =>
   /iphone|ipad|ipod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+/**
+ * Где открыт сайт — от этого зависит инструкция по установке.
+ * inapp — встроенный браузер Instagram/WhatsApp/Telegram/TikTok/Facebook: оттуда установить нельзя.
+ */
+export function installPlatform() {
+  const ua = navigator.userAgent;
+  if (/Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Telegram|TikTok|musical_ly|Bytedance|Line\/|; wv\)/i.test(ua)) return 'inapp';
+  if (isIOS()) return 'ios';
+  if (/android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+
 export function useInstallPrompt() {
   const [deferred, setDeferred] = useState(() => window.__damkeInstallEvent || null);
   const [installed, setInstalled] = useState(isStandalone);
@@ -142,10 +154,13 @@ export function useInstallPrompt() {
   }, []);
 
   const ios = isIOS();
-  const canInstall = !installed && (Boolean(deferred) || ios);
+  // Кнопку показываем всегда, пока приложение не установлено:
+  // если браузер не дал «установку в один тап» — откроем пошаговую инструкцию.
+  const canInstall = !installed;
 
   const install = useCallback(async () => {
-    if (!deferred) return 'ios';
+    // во встроенных браузерах соцсетей установка невозможна — сразу показываем инструкцию
+    if (!deferred || installPlatform() === 'inapp') return 'help';
     deferred.prompt();
     const { outcome } = await deferred.userChoice;
     window.__damkeInstallEvent = null;

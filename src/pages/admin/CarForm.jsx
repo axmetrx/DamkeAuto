@@ -69,6 +69,29 @@ export default function CarForm({ id, leadId }) {
             owner: { name: lead.name, phone: formatPhone(lead.phone) },
             comment: { ...EMPTY.comment, general: lead.comment || '' },
           });
+          setLoading(false);
+          // Фото владельца из заявки сразу переносим в объявление (сжатие + водяной знак)
+          const leadPhotos = (lead.photos || []).filter((p) => p.src).slice(0, MAX_PHOTOS);
+          if (leadPhotos.length) {
+            setProcessing({ done: 0, total: leadPhotos.length });
+            const added = [];
+            for (const p of leadPhotos) {
+              try {
+                const blob = await (await fetch(p.src)).blob();
+                const file = new File([blob], 'lead-photo.jpg', { type: blob.type || 'image/jpeg' });
+                added.push({ src: await processPhoto(file), watermarked: true });
+              } catch {
+                /* фото не загрузилось — пропускаем, админ добавит вручную */
+              }
+              if (!alive) return;
+              setProcessing((s) => (s ? { ...s, done: s.done + 1 } : s));
+            }
+            if (!alive) return;
+            setForm((f) => ({ ...f, photos: [...added, ...f.photos].slice(0, MAX_PHOTOS) }));
+            setProcessing(null);
+            if (added.length) toast(`Фото из заявки перенесены: ${added.length} шт. (со знаком DAMKE AVTO)`);
+            if (added.length < leadPhotos.length) toast(`Не удалось перенести ${leadPhotos.length - added.length} фото`, 'error');
+          }
         }
       }
       if (alive) setLoading(false);
@@ -155,7 +178,7 @@ export default function CarForm({ id, leadId }) {
     <form className="car-form" onSubmit={submit} noValidate>
       {leadId && (
         <div className="notice">
-          <Icon name="inbox" size={18} /> Данные перенесены из заявки. Проверьте цену и добавьте фото.
+          <Icon name="inbox" size={18} /> Данные и фото перенесены из заявки. Проверьте цену и описание.
         </div>
       )}
       {error && <p className="form-error" role="alert">{error}</p>}
