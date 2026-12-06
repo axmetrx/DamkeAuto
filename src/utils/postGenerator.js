@@ -22,7 +22,6 @@ function hashtags(car, extra = []) {
 function dealLines(car, emoji = true) {
   const lines = [];
   if (car.deal?.exchange) lines.push(`${emoji ? '🔄 ' : ''}Рассмотрим обмен`);
-  if (car.deal?.credit) lines.push(`${emoji ? '🏦 ' : ''}Возможна рассрочка / банк`);
   if (car.deal?.cash) lines.push(`${emoji ? '💵 ' : ''}Наличный расчёт`);
   if (car.urgent) lines.push(`${emoji ? '⚡ ' : ''}Срочная продажа`);
   return lines;

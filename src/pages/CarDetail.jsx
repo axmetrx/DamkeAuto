@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react';
 import CarCard from '../components/CarCard.jsx';
 import Gallery from '../components/Gallery.jsx';
 import Icon from '../components/Icon.jsx';
-import LoanCalculator from '../components/LoanCalculator.jsx';
 import VideoBlock from '../components/VideoBlock.jsx';
 import { CarTags, EmptyState, Loader, StatusBadge } from '../components/ui.jsx';
 import { goBack, useApi, useSettings, useToast } from '../hooks/index.js';
@@ -92,7 +91,6 @@ export default function CarDetail({ id }) {
   const deals = [
     car.deal?.cash && ['cash', 'Наличные'],
     car.deal?.exchange && ['swap', 'Возможен обмен'],
-    car.deal?.credit && ['bank', 'Рассрочка / Кредит'],
   ].filter(Boolean);
 
   return (
@@ -175,8 +173,6 @@ export default function CarDetail({ id }) {
                 </div>
               )}
             </section>
-
-            {!sold && <LoanCalculator car={car} />}
           </div>
 
           <aside className="detail__aside">

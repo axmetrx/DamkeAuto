@@ -21,7 +21,7 @@ const EMPTY = {
   brand: '', model: '', year: '', mileage: '', engine: '', fuel: 'Бензин', transmission: 'Автомат',
   drive: 'Передний', body: 'Седан', color: '', steering: 'Левый',
   ownerPrice: '', price: '', reelUrl: '', urgent: false,
-  deal: { cash: true, exchange: false, credit: false },
+  deal: { cash: true, exchange: false },
   comment: { general: '', body: '', engine: '', legal: '' },
   owner: { name: '', phone: '+996 ' },
   photos: [],
@@ -284,7 +284,6 @@ export default function CarForm({ id, leadId }) {
           {[
             ['cash', 'Наличные', 'cash'],
             ['exchange', 'Обмен', 'swap'],
-            ['credit', 'Рассрочка / Кредит', 'bank'],
           ].map(([key, label, icon]) => (
             <label key={key} className={`toggle ${form.deal[key] ? 'is-on' : ''}`}>
               <input type="checkbox" checked={form.deal[key]} onChange={(e) => setIn('deal', key, e.target.checked)} />

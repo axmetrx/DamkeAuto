@@ -19,7 +19,6 @@ const BUDGET_PRESETS = [10000, 15000, 20000, 30000, 50000];
 const DEAL_FILTERS = [
   { value: 'cash', label: 'Наличные', icon: 'cash' },
   { value: 'exchange', label: 'Возможен обмен', icon: 'swap' },
-  { value: 'credit', label: 'Рассрочка / Кредит', icon: 'bank' },
 ];
 
 const SORTS = [
@@ -32,7 +31,7 @@ const EDITORIAL_FACTS = [
   { num: '01', title: 'Личный осмотр', text: 'Проверяем кузов, ЛКП и технику до публикации' },
   { num: '02', title: 'Видеообзор авто', text: 'Показываем все нюансы в Reels и TikTok' },
   { num: '03', title: 'Чистый учёт КР', text: 'Без залогов, арестов и скрытых проблем' },
-  { num: '04', title: 'Сделка за 1 день', text: 'Наличные, обмен или автокредит на месте' },
+  { num: '04', title: 'Сделка за 1 день', text: 'Наличные или обмен на месте' },
 ];
 
 const INITIAL = { q: '', status: 'all', budget: '', deals: [], sort: 'new' };

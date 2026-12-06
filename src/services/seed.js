@@ -15,7 +15,7 @@ export function buildSeedCars() {
       engine: 2.5, fuel: 'Бензин', transmission: 'Автомат', drive: 'Передний',
       body: 'Седан', color: 'Белый перламутр', steering: 'Левый', mileage: 98000,
       price: 21500, ownerPrice: 20500, status: 'sale',
-      deal: { cash: true, exchange: true, credit: true }, urgent: false,
+      deal: { cash: true, exchange: true }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('c70'),
       comment: {
@@ -33,7 +33,7 @@ export function buildSeedCars() {
       engine: 2.0, fuel: 'Газ / бензин', transmission: 'Автомат', drive: 'Передний',
       body: 'Седан', color: 'Серый графит', steering: 'Левый', mileage: 74000,
       price: 17800, ownerPrice: 17000, status: 'reserved',
-      deal: { cash: true, exchange: false, credit: true }, urgent: false,
+      deal: { cash: true, exchange: false }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('k5'),
       comment: {
@@ -51,7 +51,7 @@ export function buildSeedCars() {
       engine: 2.0, fuel: 'Газ / бензин', transmission: 'Автомат', drive: 'Передний',
       body: 'Седан', color: 'Белый', steering: 'Левый', mileage: 120000,
       price: 15900, ownerPrice: 15200, status: 'sold',
-      deal: { cash: true, exchange: true, credit: false }, urgent: false,
+      deal: { cash: true, exchange: true }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('dn8'),
       comment: {
@@ -69,7 +69,7 @@ export function buildSeedCars() {
       engine: 3.5, fuel: 'Бензин', transmission: 'Автомат', drive: 'Полный',
       body: 'Кроссовер', color: 'Чёрный', steering: 'Левый', mileage: 142000,
       price: 33500, ownerPrice: 32000, status: 'sale',
-      deal: { cash: true, exchange: true, credit: true }, urgent: false,
+      deal: { cash: true, exchange: true }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('rx'),
       comment: {
@@ -87,7 +87,7 @@ export function buildSeedCars() {
       engine: 1.5, fuel: 'Гибрид', transmission: 'Робот', drive: 'Передний',
       body: 'Хэтчбек', color: 'Синий', steering: 'Правый', mileage: 165000,
       price: 7300, ownerPrice: 6900, status: 'sale',
-      deal: { cash: true, exchange: true, credit: false }, urgent: true,
+      deal: { cash: true, exchange: true }, urgent: true,
       reelUrl: '', demoVideo: false,
       photos: photos('fit'),
       comment: {
@@ -105,7 +105,7 @@ export function buildSeedCars() {
       engine: 1.5, fuel: 'Гибрид (EREV)', transmission: 'Автомат', drive: 'Полный',
       body: 'Кроссовер', color: 'Серый металлик', steering: 'Левый', mileage: 38000,
       price: 36900, ownerPrice: 35500, status: 'sale',
-      deal: { cash: true, exchange: false, credit: true }, urgent: false,
+      deal: { cash: true, exchange: false }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('l7'),
       comment: {
