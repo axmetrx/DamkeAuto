@@ -17,9 +17,9 @@ export default function CarDetail({ id }) {
   const { data: all } = useApi(listPublicCars);
 
   useEffect(() => {
-    if (car) document.title = `${carTitle(car)} ${car.year} — ${formatUSD(car.price)} | Damke Avto`;
+    if (car) document.title = `${carTitle(car)} ${car.year} — ${formatUSD(car.price)} | Damke Auto`;
     return () => {
-      document.title = 'Damke Avto — комиссионные авто в Бишкеке';
+      document.title = 'Damke Auto — комиссионные авто в Бишкеке';
     };
   }, [car]);
 
@@ -59,7 +59,7 @@ export default function CarDetail({ id }) {
   };
 
   const share = async () => {
-    const data = { title, text: `${title} — ${formatUSD(car.price)} · Damke Avto`, url: carUrl(car.id) };
+    const data = { title, text: `${title} — ${formatUSD(car.price)} · Damke Auto`, url: carUrl(car.id) };
     if (navigator.share) {
       try {
         await navigator.share(data);

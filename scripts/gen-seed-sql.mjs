@@ -7,7 +7,7 @@ const q = (v) => (v === null || v === undefined ? 'null' : `'${String(v).replace
 const PRIVATE = ['ownerPrice', 'owner', 'leadId'];
 const COLUMNS = ['id', 'status', 'price', 'createdAt', 'updatedAt', 'soldAt'];
 
-const lines = ['-- Демо-данные Damke Avto (сгенерировано scripts/gen-seed-sql.mjs)', ''];
+const lines = ['-- Демо-данные Damke Auto (сгенерировано scripts/gen-seed-sql.mjs)', ''];
 for (const car of buildSeedCars()) {
   const data = Object.fromEntries(Object.entries(car).filter(([k]) => !PRIVATE.includes(k) && !COLUMNS.includes(k)));
   lines.push(

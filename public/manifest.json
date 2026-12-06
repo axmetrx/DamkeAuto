@@ -1,7 +1,7 @@
 {
-  "name": "Damke Avto",
-  "short_name": "DamkeAvto",
-  "description": "Комиссионные автомобили в Бишкеке и видеообзоры Damke Avto",
+  "name": "Damke Auto",
+  "short_name": "DamkeAuto",
+  "description": "Комиссионные автомобили в Бишкеке и видеообзоры Damke Auto",
   "lang": "ru",
   "start_url": "./#/",
   "scope": "./",

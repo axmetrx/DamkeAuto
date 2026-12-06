@@ -19,7 +19,7 @@ export default function VideoBlock({ car }) {
       <section className="video-block">
         <div className="section-title">
           <Icon name="video" size={20} />
-          <h2>Видеообзор от Damke Avto</h2>
+          <h2>Видеообзор от Damke Auto</h2>
         </div>
         <div className="video-block__placeholder">
           {poster && <img src={poster} alt="" aria-hidden="true" />}
@@ -45,7 +45,7 @@ export default function VideoBlock({ car }) {
     <section className="video-block">
       <div className="section-title">
         <Icon name="video" size={20} />
-        <h2>Видеообзор от Damke Avto</h2>
+        <h2>Видеообзор от Damke Auto</h2>
         <span className="chip chip--static">{video.label}</span>
       </div>
 

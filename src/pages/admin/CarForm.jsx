@@ -89,7 +89,7 @@ export default function CarForm({ id, leadId }) {
             if (!alive) return;
             setForm((f) => ({ ...f, photos: [...added, ...f.photos].slice(0, MAX_PHOTOS) }));
             setProcessing(null);
-            if (added.length) toast(`Фото из заявки перенесены: ${added.length} шт. (со знаком DAMKE AVTO)`);
+            if (added.length) toast(`Фото из заявки перенесены: ${added.length} шт. (со знаком DAMKE AUTO)`);
             if (added.length < leadPhotos.length) toast(`Не удалось перенести ${leadPhotos.length - added.length} фото`, 'error');
           }
         }
@@ -131,7 +131,7 @@ export default function CarForm({ id, leadId }) {
     setProcessing(null);
     if (added.length) {
       const kb = added.reduce((s, p) => s + dataUrlSizeKb(p.src), 0);
-      toast(`Добавлено фото: ${added.length} (≈ ${kb} КБ, со знаком DAMKE AVTO)`);
+      toast(`Добавлено фото: ${added.length} (≈ ${kb} КБ, со знаком DAMKE AUTO)`);
     }
   };
 
@@ -219,7 +219,7 @@ export default function CarForm({ id, leadId }) {
           )}
         </div>
         <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={onFiles} />
-        <p className="hint">Фото автоматически сжимаются и получают водяной знак «DAMKE AVTO». Первое фото — обложка в каталоге.</p>
+        <p className="hint">Фото автоматически сжимаются и получают водяной знак «DAMKE AUTO». Первое фото — обложка в каталоге.</p>
       </section>
 
       {/* Основное */}
@@ -262,7 +262,7 @@ export default function CarForm({ id, leadId }) {
           </div>
         </div>
         <div className={`commission ${commission < 0 ? 'is-negative' : ''}`}>
-          <span>Чистая комиссия Damke Avto</span>
+          <span>Чистая комиссия Damke Auto</span>
           <strong>{commission < 0 ? '−' : ''}{formatUSD(Math.abs(commission))}</strong>
           {commission < 0 && <small>Цена на сайте ниже цены хозяина</small>}
         </div>

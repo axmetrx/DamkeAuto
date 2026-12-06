@@ -19,7 +19,7 @@ export function Photo({ photo, alt, sold = false, className = '', eager = false 
   return (
     <div className={`photo ${sold ? 'photo--sold' : ''} ${className}`}>
       <img src={photo.src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
-      {!photo.watermarked && <span className="watermark">DAMKE AVTO</span>}
+      {!photo.watermarked && <span className="watermark">DAMKE AUTO</span>}
     </div>
   );
 }

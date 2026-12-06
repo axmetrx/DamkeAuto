@@ -12,15 +12,15 @@ export const telLink = (phone) => `tel:+${normalizePhone(phone)}`;
 export const carUrl = (id) => `${window.location.origin}${window.location.pathname}#/car/${id}`;
 
 export const carInquiryText = (car) =>
-  `${GREETING} Пишу с сайта Damke Avto. Интересует ${carTitle(car)} ${car.year} за ${formatUSD(car.price)}. ` +
+  `${GREETING} Пишу с сайта Damke Auto. Интересует ${carTitle(car)} ${car.year} за ${formatUSD(car.price)}. ` +
   `Машина еще в продаже?\n${carUrl(car.id)}`;
 
 export const similarCarText = (car) =>
-  `${GREETING} Пишу с сайта Damke Avto. Увидел(а), что ${carTitle(car)} ${car.year} уже продана. ` +
+  `${GREETING} Пишу с сайта Damke Auto. Увидел(а), что ${carTitle(car)} ${car.year} уже продана. ` +
   `Подберите, пожалуйста, похожий вариант в бюджете около ${formatUSD(car.price)}.`;
 
 export const reservedCarText = (car) =>
-  `${GREETING} Пишу с сайта Damke Avto. ${carTitle(car)} ${car.year} сейчас в брони — ` +
+  `${GREETING} Пишу с сайта Damke Auto. ${carTitle(car)} ${car.year} сейчас в брони — ` +
   `сообщите, пожалуйста, если бронь снимут. ${carUrl(car.id)}`;
 
 export const instagramUrl = (handle) => (handle ? `https://www.instagram.com/${handle.replace(/^@/, '')}/` : '');

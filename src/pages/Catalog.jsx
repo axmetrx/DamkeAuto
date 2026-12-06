@@ -152,7 +152,7 @@ export default function Catalog() {
       <div className="container">
         <InstallBanner />
 
-        <div className="editorial-strip" aria-label="Принципы Damke Avto">
+        <div className="editorial-strip" aria-label="Принципы Damke Auto">
           {EDITORIAL_FACTS.map((item) => (
             <div className="editorial-strip__item" key={item.num}>
               <span className="editorial-strip__num">{item.num}</span>

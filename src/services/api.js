@@ -1,5 +1,5 @@
 /**
- * Сервисный слой данных Damke Avto.
+ * Сервисный слой данных Damke Auto.
  *
  * Весь UI работает ТОЛЬКО через функции этого модуля и всегда получает Promise.
  * Два режима:
@@ -41,9 +41,9 @@ export const LEAD_STATUSES = {
 export const DEFAULT_SETTINGS = {
   whatsapp: '996700123456',
   usdRate: 87.5,
-  instagram: 'damke_avto',
-  tiktok: 'damke_avto',
-  telegram: 'damke_avto',
+  instagram: 'damke_auto',
+  tiktok: 'damke_auto',
+  telegram: 'damke_auto',
   address: 'Бишкек — адрес площадки отправим в WhatsApp',
   workHours: 'Ежедневно 10:00–19:00',
   reviewPrice: 'от 5 000 сом',

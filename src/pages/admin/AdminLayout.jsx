@@ -18,7 +18,7 @@ export default function AdminLayout({ path, title, actions, children }) {
       <header className="admin-header">
         <div className="container admin-header__inner">
           <div>
-            <span className="admin-header__eyebrow">Damke Avto · CRM</span>
+            <span className="admin-header__eyebrow">Damke Auto · CRM</span>
             <h1>{title}</h1>
           </div>
           <div className="admin-header__actions">

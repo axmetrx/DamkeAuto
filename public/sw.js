@@ -1,9 +1,9 @@
-/* Damke Avto — Service Worker
+/* Damke Auto — Service Worker
  * Навигация: network-first (свежий index.html, офлайн — из кэша).
  * Статика своего домена: stale-while-revalidate.
  * Сторонние запросы (WhatsApp, Instagram, TikTok, API) не трогаем.
  */
-const VERSION = 'damke-v6';
+const VERSION = 'damke-v7';
 const STATIC_CACHE = `${VERSION}-static`;
 const PRECACHE = [
   './',

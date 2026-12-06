@@ -101,7 +101,7 @@ export default function SellPage() {
 
   if (done) {
     const text =
-      `${GREETING} Оставил(а) заявку на сайте Damke Avto.\n` +
+      `${GREETING} Оставил(а) заявку на сайте Damke Auto.\n` +
       `Тариф: ${TARIFFS[done.tariff].label}\n` +
       `Авто: ${done.carName}, ${done.year} г.\n` +
       `Хочу на руки: ${formatUSD(done.price)}\n` +
@@ -160,7 +160,7 @@ export default function SellPage() {
             <p className="tariff__price">{settings.reviewPrice}</p>
             <ul>
               <li><Icon name="check" size={16} /> Съёмка Reels / TikTok с вашей машиной</li>
-              <li><Icon name="check" size={16} /> Публикация в аккаунте Damke Avto и на сайте</li>
+              <li><Icon name="check" size={16} /> Публикация в аккаунте Damke Auto и на сайте</li>
               <li><Icon name="check" size={16} /> Звонки идут вам напрямую</li>
               <li><Icon name="check" size={16} /> Машина остаётся у вас</li>
             </ul>
@@ -175,7 +175,7 @@ export default function SellPage() {
             <h2>Продажа под ключ (Комиссия)</h2>
             <p className="tariff__price">{settings.commissionPrice}</p>
             <ul>
-              <li><Icon name="check" size={16} /> Постановка на площадку Damke Avto</li>
+              <li><Icon name="check" size={16} /> Постановка на площадку Damke Auto</li>
               <li><Icon name="check" size={16} /> Видеообзор и полная предпродажная презентация</li>
               <li><Icon name="check" size={16} /> Принимаем звонки и показываем клиентам</li>
               <li><Icon name="check" size={16} /> Помогаем с оформлением сделки</li>

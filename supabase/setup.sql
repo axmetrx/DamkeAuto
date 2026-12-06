@@ -1,7 +1,7 @@
--- Damke Avto: полная настройка базы. Вставьте целиком в Supabase → SQL Editor → Run.
+-- Damke Auto: полная настройка базы. Вставьте целиком в Supabase → SQL Editor → Run.
 -- Если база уже создана этим файлом раньше — запускайте только migrations/002_grants_lead_photos.sql.
 
--- Damke Avto: схема базы для Supabase.
+-- Damke Auto: схема базы для Supabase.
 -- Посетители (anon) читают каталог и настройки и могут оставить заявку.
 -- Всё остальное — только админы из таблицы public.admins.
 

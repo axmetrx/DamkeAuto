@@ -64,7 +64,7 @@ export default function Leads() {
         <div className="lead-list">
           {list.map((lead, i) => {
             const text =
-              `Здравствуйте, ${lead.name}! Это Damke Avto. Получили вашу заявку на ${TARIFFS[lead.tariff]?.short.toLowerCase()}: ` +
+              `Здравствуйте, ${lead.name}! Это Damke Auto. Получили вашу заявку на ${TARIFFS[lead.tariff]?.short.toLowerCase()}: ` +
               `${lead.carName}${lead.year ? `, ${lead.year} г.` : ''}. Удобно обсудить детали?${lead.photos?.length ? '' : ' Пришлите, пожалуйста, 3–5 фото машины.'}`;
             return (
               <article key={lead.id} className={`lead card lead--${lead.status}`} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>

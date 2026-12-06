@@ -31,7 +31,7 @@ export default function LoanCalculator({ car }) {
   }, [car.price, downPct, term, rate]);
 
   const text =
-    `${GREETING} Пишу с сайта Damke Avto. Интересует ${carTitle(car)} ${car.year} за ${formatUSD(car.price)} ` +
+    `${GREETING} Пишу с сайта Damke Auto. Интересует ${carTitle(car)} ${car.year} за ${formatUSD(car.price)} ` +
     `в рассрочку/кредит: взнос ${formatUSD(calc.down)} (${downPct}%), срок ${term} мес. Какие условия возможны?`;
 
   return (

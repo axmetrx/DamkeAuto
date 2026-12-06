@@ -1,6 +1,6 @@
-// Обработка фото на клиенте: поворот по EXIF, сжатие через Canvas и водяной знак «DAMKE AVTO».
+// Обработка фото на клиенте: поворот по EXIF, сжатие через Canvas и водяной знак «DAMKE AUTO».
 
-export const WATERMARK_TEXT = 'DAMKE AVTO';
+export const WATERMARK_TEXT = 'DAMKE AUTO';
 
 async function loadBitmap(file) {
   if ('createImageBitmap' in window) {

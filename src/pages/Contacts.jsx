@@ -3,7 +3,7 @@ import { useSettings, useToast } from '../hooks/index.js';
 import { formatPhone } from '../utils/format.js';
 import { copyText, GREETING, instagramUrl, telLink, telegramUrl, tiktokUrl, waLink } from '../utils/links.js';
 
-const generalText = `${GREETING} Пишу с сайта Damke Avto.`;
+const generalText = `${GREETING} Пишу с сайта Damke Auto.`;
 
 export default function Contacts() {
   const s = useSettings();
@@ -24,7 +24,7 @@ export default function Contacts() {
     <div className="page">
       <section className="hero hero--compact">
         <div className="container">
-          <p className="hero__eyebrow">Damke Avto · Бишкек</p>
+          <p className="hero__eyebrow">Damke Auto · Бишкек</p>
           <h1 className="hero__title">
             Контакты
             <span> — быстрее всего отвечаем в WhatsApp</span>

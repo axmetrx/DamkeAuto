@@ -148,7 +148,7 @@ export default function Stock() {
                         <Icon name="phone" size={18} />
                       </a>
                       <a
-                        href={waLink(car.owner.phone, `Здравствуйте, ${car.owner.name || ''}! Это Damke Avto по вашему ${carTitle(car)}.`)}
+                        href={waLink(car.owner.phone, `Здравствуйте, ${car.owner.name || ''}! Это Damke Auto по вашему ${carTitle(car)}.`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="icon-btn icon-btn--wa"

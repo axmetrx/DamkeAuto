@@ -5,7 +5,7 @@ import { formatPhone } from '../utils/format.js';
 import { GREETING, instagramUrl, telLink, telegramUrl, tiktokUrl, waLink } from '../utils/links.js';
 import Icon from './Icon.jsx';
 
-const generalText = `${GREETING} Пишу с сайта Damke Avto.`;
+const generalText = `${GREETING} Пишу с сайта Damke Auto.`;
 
 function BrandLogo() {
   return (
@@ -18,12 +18,12 @@ function BrandLogo() {
 
 export function Brand({ small = false }) {
   return (
-    <a href="#/" className={`brand ${small ? 'brand--small' : ''}`} aria-label="Damke Avto — на главную">
+    <a href="#/" className={`brand ${small ? 'brand--small' : ''}`} aria-label="Damke Auto — на главную">
       <span className="brand__mark" aria-hidden="true">
         <BrandLogo />
       </span>
       <span className="brand__text">
-        <span className="brand__name">DAMKE <b>AVTO</b></span>
+        <span className="brand__name">DAMKE <b>AUTO</b></span>
         {!small && <span className="brand__sub">Бишкек</span>}
       </span>
     </a>
@@ -140,7 +140,7 @@ export function SiteFooter() {
       </div>
       <div className="container site-footer__bottom">
         <span>
-          © {new Date().getFullYear()} Damke Avto · Бишкек ·{' '}
+          © {new Date().getFullYear()} Damke Auto · Бишкек ·{' '}
           <a href="cars/credits.html" target="_blank" rel="noopener noreferrer">Авторы демо-фото</a>
         </span>
         <a href="#/admin" className="staff-link">
@@ -182,7 +182,7 @@ const INSTALL_STEPS = {
     steps: [
       <>Откройте сайт в <b>Chrome</b> или <b>Edge</b>.</>,
       <>Нажмите значок установки <Icon name="download" size={16} /> справа в адресной строке — или меню <b>«⋮»</b> / <b>«⋯»</b>.</>,
-      <>Выберите <b>«Установить Damke Avto»</b> (в Edge: «Приложения → Установить этот сайт как приложение»).</>,
+      <>Выберите <b>«Установить Damke Auto»</b> (в Edge: «Приложения → Установить этот сайт как приложение»).</>,
     ],
   },
 };
@@ -240,7 +240,7 @@ export function InstallBanner() {
       <div className="install-banner fade-in">
         <img src="./icons/icon-192.png" alt="" width="42" height="42" />
         <div className="install-banner__text">
-          <b>Приложение Damke Avto</b>
+          <b>Приложение Damke Auto</b>
           <span>Новые авто — в один тап с экрана телефона</span>
         </div>
         <button type="button" className="btn btn--primary btn--sm" onClick={onInstall}>

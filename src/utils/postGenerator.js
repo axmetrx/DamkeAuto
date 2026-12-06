@@ -13,7 +13,7 @@ const slug = (s) => String(s || '').toLowerCase().replace(/[^a-zа-яё0-9]/gi, 
 
 function hashtags(car, extra = []) {
   const tags = [
-    'damkeavto', 'авторынокбишкек', 'продажаавто', 'бишкек', 'кыргызстан', 'автокг', 'машинакг',
+    'damkeauto', 'авторынокбишкек', 'продажаавто', 'бишкек', 'кыргызстан', 'автокг', 'машинакг',
     slug(car.brand), slug(`${car.brand}${car.model}`), ...extra,
   ].filter(Boolean);
   return [...new Set(tags)].map((t) => `#${t}`).join(' ');
@@ -93,7 +93,7 @@ export function generatePost(car, platform, settings) {
         '',
         ...dealLines(car, false).map((l) => `${l}.`),
         '',
-        'Автомобиль на реализации в автосалоне Damke Avto, Бишкек. Показ в удобное время, проверка на СТО по желанию покупателя.',
+        'Автомобиль на реализации в автосалоне Damke Auto, Бишкек. Показ в удобное время, проверка на СТО по желанию покупателя.',
         `Звоните или пишите в WhatsApp: ${phone}.`,
       ].filter((l) => l !== false && l !== undefined && l !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
@@ -112,7 +112,7 @@ export function generatePost(car, platform, settings) {
         '',
         ...dealLines(car),
         '',
-        `📍 Бишкек · Damke Avto`,
+        `📍 Бишкек · Damke Auto`,
         `📲 WhatsApp: ${phone}`,
         `👉 Все фото и детали — по ссылке в шапке профиля`,
         '',
