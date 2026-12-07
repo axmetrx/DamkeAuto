@@ -10,7 +10,7 @@ const generalText = `${GREETING} Пишу с сайта Damke Auto.`;
 export function Brand({ small = false }) {
   return (
     <a href="#/" className={`brand ${small ? 'brand--small' : ''}`} aria-label="Damke Auto — на главную">
-      <img className="brand__mark" src="./icons/favicon.svg" alt="" aria-hidden="true" />
+      <img className="brand__mark" src="./icons/icon-192.png" alt="" aria-hidden="true" />
       <span className="brand__text">
         <span className="brand__name">DAMKE <b>AUTO</b></span>
         {!small && <span className="brand__sub">Бишкек</span>}

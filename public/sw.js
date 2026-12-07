@@ -3,7 +3,7 @@
  * Статика своего домена: stale-while-revalidate.
  * Сторонние запросы (WhatsApp, Instagram, TikTok, API) не трогаем.
  */
-const VERSION = 'damke-v14';
+const VERSION = 'damke-v15';
 const STATIC_CACHE = `${VERSION}-static`;
 const PRECACHE = [
   './',
@@ -12,7 +12,7 @@ const PRECACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon.svg',
+  './icons/favicon-64.png',
 ];
 
 self.addEventListener('install', (event) => {
