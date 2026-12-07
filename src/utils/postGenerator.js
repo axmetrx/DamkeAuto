@@ -38,7 +38,7 @@ const specRows = (car) => [
 ].filter(([, v]) => v);
 
 const statusLine = (car) =>
-  car.status === 'sold' ? '❌ ПРОДАНО' : car.status === 'reserved' ? '⏳ Бронь' : '✅ В продаже';
+  car.status === 'sold' ? '❌ ПРОДАНО' : '✅ В продаже';
 
 export function generatePost(car, platform, settings) {
   const title = `${carTitle(car)} ${car.year}`;

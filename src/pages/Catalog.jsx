@@ -11,7 +11,6 @@ import { matchesQuery, searchIndex } from '../utils/search.js';
 const STATUS_FILTERS = [
   { value: 'all', label: 'Все' },
   { value: 'sale', label: 'В продаже' },
-  { value: 'reserved', label: 'Бронь' },
   { value: 'sold', label: 'Продано' },
 ];
 
@@ -59,7 +58,7 @@ export default function Catalog() {
       }
       return true;
     });
-    const statusRank = { sale: 0, reserved: 1, sold: 2 };
+    const statusRank = { sale: 0, sold: 1 };
     return list.sort((a, b) => {
       if (f.status === 'all' && statusRank[a.status] !== statusRank[b.status]) {
         return statusRank[a.status] - statusRank[b.status];
@@ -75,7 +74,6 @@ export default function Catalog() {
     return {
       all: cars.length,
       sale: cars.filter((c) => c.status === 'sale').length,
-      reserved: cars.filter((c) => c.status === 'reserved').length,
       sold: cars.filter((c) => c.status === 'sold').length,
       video: cars.filter((c) => c.reelUrl || c.demoVideo).length,
     };

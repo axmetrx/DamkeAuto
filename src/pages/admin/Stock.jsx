@@ -18,7 +18,6 @@ import { telLink, waLink } from '../../utils/links.js';
 const FILTERS = [
   { value: 'active', label: 'В работе' },
   { value: 'sale', label: 'В продаже' },
-  { value: 'reserved', label: 'Бронь' },
   { value: 'sold', label: 'Продано' },
   { value: 'all', label: 'Все' },
 ];
@@ -69,7 +68,7 @@ export default function Stock() {
         <div className="summary__item">
           <span>В продаже</span>
           <strong>{summary.onSale}</strong>
-          <small>{summary.reserved ? `+ ${summary.reserved} в брони` : 'авто на площадке'}</small>
+          <small>авто на площадке</small>
         </div>
         <div className="summary__item">
           <span>Комиссия в работе</span>

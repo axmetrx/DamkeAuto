@@ -19,9 +19,6 @@ export const similarCarText = (car) =>
   `${GREETING} Пишу с сайта Damke Auto. Увидел(а), что ${carTitle(car)} ${car.year} уже продана. ` +
   `Подберите, пожалуйста, похожий вариант в бюджете около ${formatUSD(car.price)}.`;
 
-export const reservedCarText = (car) =>
-  `${GREETING} Пишу с сайта Damke Auto. ${carTitle(car)} ${car.year} сейчас в брони — ` +
-  `сообщите, пожалуйста, если бронь снимут. ${carUrl(car.id)}`;
 
 export const instagramUrl = (handle) => (handle ? `https://www.instagram.com/${handle.replace(/^@/, '')}/` : '');
 export const tiktokUrl = (handle) => (handle ? `https://www.tiktok.com/@${handle.replace(/^@/, '')}` : '');

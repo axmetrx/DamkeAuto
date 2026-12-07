@@ -2441,7 +2441,6 @@ textarea.input {
   border-left: 3px solid var(--green);
 }
 
-.stock-item.status-reserved { border-left-color: #b45309; }
 .stock-item.status-sold { border-left-color: var(--red); }
 
 .stock-item__head { display: flex; gap: 12px; }

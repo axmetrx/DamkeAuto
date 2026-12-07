@@ -7,7 +7,7 @@ import { CarTags, EmptyState, Loader, StatusBadge } from '../components/ui.jsx';
 import { goBack, useApi, useSettings, useToast } from '../hooks/index.js';
 import { getPublicCar, listPublicCars } from '../services/api.js';
 import { carTitle, formatEngine, formatKGS, formatKm, formatUSD } from '../utils/format.js';
-import { carInquiryText, carUrl, copyText, reservedCarText, similarCarText, telLink, waLink } from '../utils/links.js';
+import { carInquiryText, carUrl, copyText, similarCarText, telLink, waLink } from '../utils/links.js';
 
 export default function CarDetail({ id }) {
   const settings = useSettings();
@@ -48,9 +48,8 @@ export default function CarDetail({ id }) {
 
   const title = `${carTitle(car)} ${car.year}`;
   const sold = car.status === 'sold';
-  const reserved = car.status === 'reserved';
-  const waText = sold ? similarCarText(car) : reserved ? reservedCarText(car) : carInquiryText(car);
-  const waLabel = sold ? 'Продано — подобрать похожую' : reserved ? 'Бронь — узнать о снятии' : 'Написать в WhatsApp';
+  const waText = sold ? similarCarText(car) : carInquiryText(car);
+  const waLabel = sold ? 'Продано — подобрать похожую' : 'Написать в WhatsApp';
 
   const copyLink = async () => {
     const ok = await copyText(carUrl(car.id));
@@ -149,7 +148,7 @@ export default function CarDetail({ id }) {
 
           <aside className="detail__aside">
             <div className="card detail__cta">
-              {!sold && !reserved && (
+              {!sold && (
                 <span className="detail__cta-status">Готова к осмотру в Бишкеке</span>
               )}
               <div className="detail__price">
@@ -190,7 +189,7 @@ export default function CarDetail({ id }) {
           <Icon name="copy" size={20} />
         </button>
         <a className={`btn btn--lg btn--grow ${sold ? 'btn--soft' : 'btn--wa'}`} href={waLink(settings.whatsapp, waText)} target="_blank" rel="noopener noreferrer">
-          <Icon name="whatsapp" size={20} /> {sold ? 'Подобрать похожую' : reserved ? 'Уточнить бронь' : 'Написать в WhatsApp'}
+          <Icon name="whatsapp" size={20} /> {sold ? 'Подобрать похожую' : 'Написать в WhatsApp'}
         </a>
       </div>
     </div>

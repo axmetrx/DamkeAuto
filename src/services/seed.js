@@ -32,7 +32,7 @@ export function buildSeedCars() {
       brand: 'Kia', model: 'K5', year: 2021,
       engine: 2.0, fuel: 'Газ / бензин', transmission: 'Автомат', drive: 'Передний',
       body: 'Седан', color: 'Серый графит', steering: 'Левый', mileage: 74000,
-      price: 17800, ownerPrice: 17000, status: 'reserved',
+      price: 17800, ownerPrice: 17000, status: 'sale',
       deal: { cash: true, exchange: false }, urgent: false,
       reelUrl: '', demoVideo: true,
       photos: photos('k5'),

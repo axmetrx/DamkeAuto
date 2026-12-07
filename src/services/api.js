@@ -21,10 +21,13 @@ const AUTH_KEY = `${PREFIX}auth`;
 
 export const STATUSES = {
   sale: { label: 'В продаже', tone: 'green' },
-  reserved: { label: 'Бронь', tone: 'amber' },
   sold: { label: 'Продано', tone: 'red' },
 };
-export const STATUS_ORDER = ['sale', 'reserved', 'sold'];
+export const STATUS_ORDER = ['sale', 'sold'];
+
+/** Статуса «Бронь» больше нет: старые записи с ним показываем как «В продаже». */
+const liveStatus = (s) => (s === 'sold' ? 'sold' : 'sale');
+const withLiveStatus = (car) => (car && car.status !== liveStatus(car.status) ? { ...car, status: liveStatus(car.status) } : car);
 
 export const TARIFFS = {
   review: { label: 'Рекламный видеообзор', short: 'Видеообзор' },
@@ -206,7 +209,7 @@ function rowToCar(row) {
   const car = {
     ...row.data,
     id: row.id,
-    status: row.status,
+    status: liveStatus(row.status),
     price: row.price,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -279,7 +282,7 @@ export async function listPublicCars() {
     return rows.map(rowToCar);
   }
   ensureSeed();
-  return (await db.list(TABLES.cars)).sort(sortByDate).map(toPublic);
+  return (await db.list(TABLES.cars)).sort(sortByDate).map(withLiveStatus).map(toPublic);
 }
 
 export async function getPublicCar(id) {
@@ -289,7 +292,7 @@ export async function getPublicCar(id) {
   }
   ensureSeed();
   const car = await db.get(TABLES.cars, id);
-  return car ? toPublic(car) : null;
+  return car ? toPublic(withLiveStatus(car)) : null;
 }
 
 /** Полные данные — только для админки. */
@@ -300,7 +303,7 @@ export async function listCars() {
     return rows.map(rowToCar);
   }
   ensureSeed();
-  return (await db.list(TABLES.cars)).sort(sortByDate);
+  return (await db.list(TABLES.cars)).sort(sortByDate).map(withLiveStatus);
 }
 
 export async function getCar(id) {
@@ -310,7 +313,7 @@ export async function getCar(id) {
     return row ? rowToCar(row) : null;
   }
   ensureSeed();
-  return db.get(TABLES.cars, id);
+  return withLiveStatus(await db.get(TABLES.cars, id));
 }
 
 function validateCar(car) {
@@ -417,7 +420,6 @@ export function stockSummary(cars) {
   });
   return {
     onSale: cars.filter((c) => c.status === 'sale').length,
-    reserved: cars.filter((c) => c.status === 'reserved').length,
     commissionInWork: active.reduce((s, c) => s + commissionOf(c), 0),
     earnedThisMonth: soldThisMonth.reduce((s, c) => s + commissionOf(c), 0),
     soldThisMonth: soldThisMonth.length,
