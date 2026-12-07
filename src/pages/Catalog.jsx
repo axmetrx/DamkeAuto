@@ -5,7 +5,7 @@ import { InstallBanner } from '../components/Layout.jsx';
 import { EmptyState, Loader } from '../components/ui.jsx';
 import { useApi, useSessionState } from '../hooks/index.js';
 import { listPublicCars } from '../services/api.js';
-import { carTitle, formatEngine, formatKm, formatUSD, plural } from '../utils/format.js';
+import { carTitle, plural } from '../utils/format.js';
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'Все' },
@@ -17,8 +17,8 @@ const STATUS_FILTERS = [
 const BUDGET_PRESETS = [10000, 15000, 20000, 30000, 50000];
 
 const DEAL_FILTERS = [
-  { value: 'cash', label: 'Наличные', icon: 'cash' },
-  { value: 'exchange', label: 'Возможен обмен', icon: 'swap' },
+  { value: 'cash', label: 'Наличные' },
+  { value: 'exchange', label: 'Обмен' },
 ];
 
 const SORTS = [
@@ -81,176 +81,82 @@ export default function Catalog() {
     };
   }, [cars]);
 
-  const featured = useMemo(() => {
-    const onSale = (cars || []).filter((c) => c.status === 'sale');
-    const pick = (list) => list.slice().sort((a, b) => b.price - a.price)[0];
-    return pick(onSale.filter((c) => c.reelUrl || c.demoVideo)) || pick(onSale) || null;
-  }, [cars]);
-
   const toggleDeal = (d) =>
     set({ deals: f.deals.includes(d) ? f.deals.filter((x) => x !== d) : [...f.deals, d] });
 
   const isFiltered = JSON.stringify({ ...f, sort: 'new' }) !== JSON.stringify({ ...INITIAL });
 
   return (
-    <div className="page">
-      <section className="hero-split">
-        <div className="hero-split__copy">
-          <p className="hero-split__kicker">
-            <b>//</b> Автосалон и комиссия · Бишкек
-          </p>
-          <h1 className="hero-split__title">Проверенные авто с честным видеообзором</h1>
-          <p className="hero-split__lead">
-            Продаём машины местных владельцев. Каждую снимаем на видео, показываем реальное состояние
-            и сопровождаем сделку.
-          </p>
-          <div className="hero-split__actions">
-            <a href="#catalog" className="btn btn--light btn--lg">
-              Смотреть авто <Icon name="arrowDown" size={18} />
-            </a>
-            <a href="#/sell" className="btn btn--dark-glass btn--lg">
-              Сдать авто на продажу
-            </a>
-          </div>
-          {stats && (
-            <dl className="hero-split__facts">
-              <div><dt>{String(stats.sale).padStart(2, '0')}</dt><dd>в продаже</dd></div>
-              <div><dt>{String(stats.sold).padStart(2, '0')}</dt><dd>продано</dd></div>
-              <div><dt>{String(stats.video).padStart(2, '0')}</dt><dd>с обзором</dd></div>
-            </dl>
-          )}
-        </div>
-
-        <div className="hero-split__media">
-          {featured?.photos?.[0] && (
-            <div className="hero-split__stage">
-              <span className="hero-split__badge">Выбор шоурума</span>
-              <img src={featured.photos[0].src} alt={`${carTitle(featured)} ${featured.year}`} fetchPriority="high" />
-              <a href={`#/car/${featured.id}`} className="hero-split__caption">
-                <span>
-                  <b>{carTitle(featured)} · {featured.year}</b>
-                  {[formatEngine(featured.engine), formatKm(featured.mileage)].filter(Boolean).join(' · ')}
-                </span>
-                <span className="hero-split__price">
-                  {formatUSD(featured.price)}
-                  <Icon name="arrowRight" size={15} />
-                </span>
-              </a>
-            </div>
-          )}
-        </div>
-      </section>
-
+    <div className="page catalog">
       <div className="container">
-        <InstallBanner />
-
-        <div className="section-head" id="catalog">
-          <div>
-            <p className="section-head__kicker">Витрина площадки</p>
-            <h2>Авто в наличии</h2>
+        <div className="cat-search">
+          <div className="search search--big">
+            <Icon name="search" size={20} />
+            <input
+              type="search"
+              placeholder="Поиск: марка, модель или год"
+              value={f.q}
+              onChange={(e) => set({ q: e.target.value })}
+              enterKeyHint="search"
+              aria-label="Поиск авто"
+            />
+            {f.q && (
+              <button type="button" className="icon-btn" onClick={() => set({ q: '' })} aria-label="Очистить">
+                <Icon name="x" size={18} />
+              </button>
+            )}
           </div>
-          {cars && (
-            <span className="section-head__meta">
-              {cars.length} {plural(cars.length, ['автомобиль', 'автомобиля', 'автомобилей'])}
-            </span>
-          )}
         </div>
 
-        <section className="filters" aria-label="Поиск и фильтры">
-          <div className="filter-panel">
-            <div className="filter-panel__top">
-              <div className="search">
-                <Icon name="search" size={19} />
-                <input
-                  type="search"
-                  placeholder="Марка, модель или год — например, Camry 2019"
-                  value={f.q}
-                  onChange={(e) => set({ q: e.target.value })}
-                  enterKeyHint="search"
-                  aria-label="Поиск авто"
-                />
-                {f.q && (
-                  <button type="button" className="icon-btn" onClick={() => set({ q: '' })} aria-label="Очистить">
-                    <Icon name="x" size={18} />
-                  </button>
-                )}
-              </div>
+        <div className="cat-filters chips chips--scroll" role="group" aria-label="Фильтры">
+          {STATUS_FILTERS.map((s) => (
+            <button
+              type="button"
+              key={s.value}
+              className={`chip ${f.status === s.value ? 'is-active' : ''}`}
+              onClick={() => set({ status: s.value })}
+            >
+              {s.label}
+              {stats && <span className="chip__count">{stats[s.value]}</span>}
+            </button>
+          ))}
+          <span className="cat-filters__sep" aria-hidden="true" />
+          {BUDGET_PRESETS.map((v) => {
+            const active = Number(f.budget) === v;
+            return (
+              <button
+                type="button"
+                key={v}
+                className={`chip ${active ? 'is-active' : ''}`}
+                onClick={() => set({ budget: active ? '' : String(v) })}
+              >
+                до ${v / 1000} тыс.
+              </button>
+            );
+          })}
+          <span className="cat-filters__sep" aria-hidden="true" />
+          {DEAL_FILTERS.map((d) => (
+            <button
+              type="button"
+              key={d.value}
+              className={`chip ${f.deals.includes(d.value) ? 'is-active' : ''}`}
+              onClick={() => toggleDeal(d.value)}
+              aria-pressed={f.deals.includes(d.value)}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
 
-              <div className="budget__field">
-                <label htmlFor="budget-input">Бюджет до, $</label>
-                <input
-                  id="budget-input"
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  step="500"
-                  placeholder="любой"
-                  value={f.budget}
-                  onChange={(e) => set({ budget: e.target.value })}
-                />
-                {f.budget && (
-                  <button type="button" className="icon-btn" onClick={() => set({ budget: '' })} aria-label="Сбросить бюджет">
-                    <Icon name="x" size={16} />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="filter-panel__groups">
-              <div className="chips" role="group" aria-label="Статус">
-                {STATUS_FILTERS.map((s) => (
-                  <button
-                    type="button"
-                    key={s.value}
-                    className={`chip ${f.status === s.value ? 'is-active' : ''}`}
-                    onClick={() => set({ status: s.value })}
-                  >
-                    {s.label}
-                    {stats && <span className="chip__count">{stats[s.value]}</span>}
-                  </button>
-                ))}
-              </div>
-
-              <div className="chips" role="group" aria-label="Быстрый выбор бюджета">
-                {BUDGET_PRESETS.map((v) => {
-                  const active = Number(f.budget) === v;
-                  return (
-                    <button
-                      type="button"
-                      key={v}
-                      className={`chip ${active ? 'is-active' : ''}`}
-                      onClick={() => set({ budget: active ? '' : String(v) })}
-                    >
-                      до ${v / 1000} тыс.
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="chips" role="group" aria-label="Тип сделки">
-                {DEAL_FILTERS.map((d) => (
-                  <button
-                    type="button"
-                    key={d.value}
-                    className={`chip chip--outline ${f.deals.includes(d.value) ? 'is-active' : ''}`}
-                    onClick={() => toggleDeal(d.value)}
-                    aria-pressed={f.deals.includes(d.value)}
-                  >
-                    <Icon name={d.icon} size={14} /> {d.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="filters__bar">
-            <span className="muted">
-              Найдено: <b>{filtered.length}</b>
-              {isFiltered && (
-                <button type="button" className="link-btn" onClick={() => setF(INITIAL)}>Сбросить</button>
-              )}
-            </span>
-            <label className="select">
+        <div className="cat-bar" id="catalog">
+          <h1 className="cat-bar__title">
+            {filtered.length} {plural(filtered.length, ['объявление', 'объявления', 'объявлений'])}
+          </h1>
+          <div className="cat-bar__right">
+            {isFiltered && (
+              <button type="button" className="link-btn" onClick={() => setF(INITIAL)}>Сбросить</button>
+            )}
+            <label className="select select--plain">
               <span className="sr-only">Сортировка</span>
               <select value={f.sort} onChange={(e) => set({ sort: e.target.value })}>
                 {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
@@ -258,7 +164,7 @@ export default function Catalog() {
               <Icon name="down" size={16} />
             </label>
           </div>
-        </section>
+        </div>
 
         {loading ? (
           <Loader />
@@ -274,21 +180,18 @@ export default function Catalog() {
           />
         )}
 
-        <section className="sell-teaser card">
-          <div>
-            <h2>Хотите продать свою машину?</h2>
-            <p className="muted">Снимем видеообзор, найдём покупателя и оформим сделку. Вы получаете деньги на руки.</p>
-            <div className="sell-teaser__perks">
-              <span><Icon name="check" size={13} /> 0 сом предоплаты</span>
-              <span><Icon name="video" size={13} /> Reels и TikTok обзор</span>
-              <span><Icon name="shield" size={13} /> Сопровождение сделки</span>
-            </div>
-          </div>
-          <a href="#/sell" className="btn btn--light btn--lg">
-            Условия и заявка <Icon name="arrowRight" size={18} />
-          </a>
-        </section>
+        <InstallBanner />
+
+        <a href="#/sell" className="cat-sell">
+          <span className="cat-sell__icon"><Icon name="tag" size={22} /></span>
+          <span className="cat-sell__text">
+            <b>Продаёте машину?</b>
+            <span>Снимем обзор и найдём покупателя — без предоплаты</span>
+          </span>
+          <Icon name="chevron" size={20} />
+        </a>
       </div>
     </div>
   );
+
 }
