@@ -1,11 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import CarCard from '../components/CarCard.jsx';
 import Icon from '../components/Icon.jsx';
-import { InstallBanner } from '../components/Layout.jsx';
 import { EmptyState, Loader } from '../components/ui.jsx';
-import { useApi, useSessionState } from '../hooks/index.js';
+import { useApi, useSessionState, useSettings } from '../hooks/index.js';
 import { listPublicCars } from '../services/api.js';
-import { carTitle, formatEngine, formatKm, formatUSD, plural } from '../utils/format.js';
+import { carTitle, formatEngine, formatKGS, formatKm, formatUSD, plural } from '../utils/format.js';
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'Все' },
@@ -32,6 +31,7 @@ const SCROLL_KEY = 'damke.catalog.scroll';
 
 export default function Catalog() {
   const { data: cars, loading } = useApi(listPublicCars);
+  const settings = useSettings();
   const [f, setF] = useSessionState('damke.catalog.filters.v2', INITIAL);
   const set = (patch) => setF((prev) => ({ ...prev, ...patch }));
 
@@ -94,56 +94,55 @@ export default function Catalog() {
 
   return (
     <div className="page">
-      <section className="hero-split">
-        <div className="hero-split__copy">
-          <p className="hero-split__kicker">
-            <b>//</b> Автосалон и комиссия · Бишкек
-          </p>
-          <h1 className="hero-split__title">Проверенные авто с честным видеообзором</h1>
-          <p className="hero-split__lead">
-            Продаём машины местных владельцев. Каждую снимаем на видео, показываем реальное состояние
-            и сопровождаем сделку.
-          </p>
-          <div className="hero-split__actions">
-            <a href="#catalog" className="btn btn--light btn--lg">
-              Смотреть авто <Icon name="arrowDown" size={18} />
-            </a>
-            <a href="#/sell" className="btn btn--dark-glass btn--lg">
-              Сдать авто на продажу
-            </a>
-          </div>
-          {stats && (
-            <dl className="hero-split__facts">
-              <div><dt>{String(stats.sale).padStart(2, '0')}</dt><dd>в продаже</dd></div>
-              <div><dt>{String(stats.sold).padStart(2, '0')}</dt><dd>продано</dd></div>
-              <div><dt>{String(stats.video).padStart(2, '0')}</dt><dd>с обзором</dd></div>
-            </dl>
-          )}
-        </div>
-
-        <div className="hero-split__media">
-          {featured?.photos?.[0] && (
-            <div className="hero-split__stage">
-              <span className="hero-split__badge">Выбор шоурума</span>
-              <img src={featured.photos[0].src} alt={`${carTitle(featured)} ${featured.year}`} fetchPriority="high" />
-              <a href={`#/car/${featured.id}`} className="hero-split__caption">
-                <span>
-                  <b>{carTitle(featured)} · {featured.year}</b>
-                  {[formatEngine(featured.engine), formatKm(featured.mileage)].filter(Boolean).join(' · ')}
-                </span>
-                <span className="hero-split__price">
-                  {formatUSD(featured.price)}
-                  <Icon name="arrowRight" size={15} />
-                </span>
+      <section className="hero-v2">
+        <div className="container hero-v2__grid">
+          <div className="hero-v2__copy">
+            <span className="hero-v2__badge"><i aria-hidden="true" />Бишкек • Комиссионная продажа и видеообзоры</span>
+            <h1 className="hero-v2__title">Проверенные авто Бишкека с честным видеообзором</h1>
+            <p className="hero-v2__lead">
+              Продаём машины местных владельцев. Каждую снимаем на видео, показываем реальное состояние и
+              сопровождаем сделку до конца.
+            </p>
+            <div className="hero-v2__actions">
+              <a href="#catalog" className="btn btn--primary btn--lg">
+                Смотреть каталог <Icon name="arrowDown" size={18} />
               </a>
+              <a href="#/sell" className="btn btn--outline btn--lg">Сдать авто</a>
             </div>
+            {stats && (
+              <dl className="hero-v2__stats">
+                <div><dt>{stats.sale}</dt><dd>В продаже</dd></div>
+                <div><dt>{stats.sold}</dt><dd>Продано</dd></div>
+                <div><dt>{stats.video}</dt><dd>С видеообзором</dd></div>
+              </dl>
+            )}
+          </div>
+
+          {featured?.photos?.[0] && (
+            <a href={`#/car/${featured.id}`} className="car-of-day" aria-label={`Авто дня: ${carTitle(featured)} ${featured.year}`}>
+              <div className="car-of-day__media">
+                <span className="car-of-day__label"><i aria-hidden="true" />Авто дня</span>
+                {(featured.reelUrl || featured.demoVideo) && (
+                  <span className="car-of-day__video"><Icon name="play" size={10} /> Видеообзор</span>
+                )}
+                <img src={featured.photos[0].src} alt={`${carTitle(featured)} ${featured.year}`} fetchPriority="high" />
+              </div>
+              <div className="car-of-day__body">
+                <div>
+                  <h3>{carTitle(featured)}, {featured.year}</h3>
+                  <p>{[formatEngine(featured.engine), formatKm(featured.mileage), featured.transmission].filter(Boolean).join(' • ')}</p>
+                </div>
+                <div className="car-of-day__price">
+                  <b>{formatUSD(featured.price)}</b>
+                  <span>≈ {formatKGS(featured.price, settings.usdRate)}</span>
+                </div>
+              </div>
+            </a>
           )}
         </div>
       </section>
 
       <div className="container">
-        <InstallBanner />
-
         <div className="section-head" id="catalog">
           <div>
             <p className="section-head__kicker">Витрина площадки</p>
@@ -197,7 +196,7 @@ export default function Catalog() {
             </div>
 
             <div className="filter-panel__groups">
-              <div className="chips" role="group" aria-label="Статус">
+              <div className="chips chips--tabs" role="group" aria-label="Статус">
                 {STATUS_FILTERS.map((s) => (
                   <button
                     type="button"
@@ -211,7 +210,7 @@ export default function Catalog() {
                 ))}
               </div>
 
-              <div className="chips" role="group" aria-label="Быстрый выбор бюджета">
+              <div className="chips chips--soft" role="group" aria-label="Быстрый выбор бюджета">
                 {BUDGET_PRESETS.map((v) => {
                   const active = Number(f.budget) === v;
                   return (
@@ -227,12 +226,12 @@ export default function Catalog() {
                 })}
               </div>
 
-              <div className="chips" role="group" aria-label="Тип сделки">
+              <div className="chips chips--soft" role="group" aria-label="Тип сделки">
                 {DEAL_FILTERS.map((d) => (
                   <button
                     type="button"
                     key={d.value}
-                    className={`chip chip--outline ${f.deals.includes(d.value) ? 'is-active' : ''}`}
+                    className={`chip ${f.deals.includes(d.value) ? 'is-active' : ''}`}
                     onClick={() => toggleDeal(d.value)}
                     aria-pressed={f.deals.includes(d.value)}
                   >

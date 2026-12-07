@@ -11,7 +11,7 @@ function BrandLogo() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 4.5h6.8c4.9 0 8.2 3.1 8.2 7.5s-3.3 7.5-8.2 7.5H5V4.5z" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" />
-      <path d="M5 21.5h13" stroke="#C83223" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M5 21.5h13" stroke="#DC2626" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -71,6 +71,9 @@ export function BottomNav({ path }) {
       <a href="#/sell" className={`tabbar__item ${path === '/sell' ? 'is-active' : ''}`}>
         <Icon name="tag" size={20} /> <span>Сдать авто</span>
       </a>
+      <a href="#/contacts" className={`tabbar__item ${path === '/contacts' ? 'is-active' : ''}`}>
+        <Icon name="pin" size={20} /> <span>Контакты</span>
+      </a>
       <a
         href={waLink(settings.whatsapp, generalText)}
         target="_blank"
@@ -78,9 +81,6 @@ export function BottomNav({ path }) {
         className="tabbar__item tabbar__item--wa"
       >
         <Icon name="whatsapp" size={20} /> <span>WhatsApp</span>
-      </a>
-      <a href="#/contacts" className={`tabbar__item ${path === '/contacts' ? 'is-active' : ''}`}>
-        <Icon name="pin" size={20} /> <span>Контакты</span>
       </a>
     </nav>
   );
@@ -240,8 +240,8 @@ export function InstallBanner() {
       <div className="install-banner fade-in">
         <img src="./icons/icon-192.png" alt="" width="42" height="42" />
         <div className="install-banner__text">
-          <b>Приложение Damke Auto</b>
-          <span>Новые авто — в один тап с экрана телефона</span>
+          <b>Damke Auto</b>
+          <span>Приложение на телефон</span>
         </div>
         <button type="button" className="btn btn--primary btn--sm" onClick={onInstall}>
           Установить
