@@ -6,6 +6,7 @@ import { EmptyState, Loader } from '../components/ui.jsx';
 import { useApi, useSessionState } from '../hooks/index.js';
 import { listPublicCars } from '../services/api.js';
 import { carTitle, plural } from '../utils/format.js';
+import { matchesQuery, searchIndex } from '../utils/search.js';
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'Все' },
@@ -47,15 +48,14 @@ export default function Catalog() {
 
   const filtered = useMemo(() => {
     if (!cars) return [];
-    const q = f.q.trim().toLowerCase();
     const budget = Number(f.budget) || 0;
     const list = cars.filter((c) => {
       if (f.status !== 'all' && c.status !== f.status) return false;
       if (budget && c.price > budget) return false;
       if (f.deals.some((d) => !c.deal?.[d])) return false;
-      if (q) {
-        const hay = `${carTitle(c)} ${c.year} ${c.body} ${c.fuel} ${c.color}`.toLowerCase();
-        if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+      if (f.q.trim()) {
+        const index = searchIndex(`${carTitle(c)} ${c.year} ${c.body} ${c.fuel} ${c.color} ${c.transmission}`);
+        if (!matchesQuery(index, f.q)) return false;
       }
       return true;
     });

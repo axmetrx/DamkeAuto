@@ -12,6 +12,7 @@ import {
   stockSummary,
 } from '../../services/api.js';
 import { carTitle, daysBetween, formatKm, formatPhone, formatUSD, plural } from '../../utils/format.js';
+import { matchesQuery, searchIndex } from '../../utils/search.js';
 import { telLink, waLink } from '../../utils/links.js';
 
 const FILTERS = [
@@ -38,7 +39,7 @@ export default function Stock() {
     return cars.filter((c) => {
       if (filter === 'active' && c.status === 'sold') return false;
       if (!['active', 'all'].includes(filter) && c.status !== filter) return false;
-      if (query && !`${carTitle(c)} ${c.year} ${c.owner?.name || ''}`.toLowerCase().includes(query)) return false;
+      if (query && !matchesQuery(searchIndex(`${carTitle(c)} ${c.year} ${c.owner?.name || ''}`), query)) return false;
       return true;
     });
   }, [cars, filter, q]);
