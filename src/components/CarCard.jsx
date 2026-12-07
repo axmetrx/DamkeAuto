@@ -57,12 +57,12 @@ export default function CarCard({ car, index = 0 }) {
         <div className="car-card__actions" onClick={(e) => e.stopPropagation()}>
           {sold ? (
             <a className="btn btn--soft btn--block" href={waLink(settings.whatsapp, ctaText)} target="_blank" rel="noopener noreferrer">
-              <Icon name="whatsapp" size={18} /> Продано — подобрать похожую
+              <Icon name="whatsapp" size={18} /> <span className="car-card__cta-full">Продано — подобрать похожую</span><span className="car-card__cta-short">Похожие</span>
             </a>
           ) : (
             <>
               <a className="btn btn--wa btn--grow" href={waLink(settings.whatsapp, ctaText)} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={18} /> {reserved ? 'Бронь — уточнить' : 'Написать'}
+                <Icon name="whatsapp" size={18} /> {reserved ? <><span className="car-card__cta-full">Бронь — уточнить</span><span className="car-card__cta-short">Уточнить</span></> : 'Написать'}
               </a>
               <button type="button" className="car-card__more" onClick={open} aria-label={`${carTitle(car)} — подробнее`}>
                 <Icon name="arrowRight" size={18} />

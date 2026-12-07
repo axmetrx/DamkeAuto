@@ -2894,6 +2894,34 @@ textarea.input {
   .photo-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
+.car-card__cta-short { display: none; }
+
+/* Телефон: две карточки в ряд, компактный вид */
+@media (max-width: 639px) {
+  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .car-card { border-radius: var(--radius-sm); }
+  .car-card:hover { transform: none; }
+  .car-card .photo { aspect-ratio: 4 / 3; }
+  .car-card__status { top: 6px; left: 6px; padding: 3px 6px; font-size: 0.58rem; }
+  .car-card__count,
+  .car-card__video-pill,
+  .car-card .watermark,
+  .car-card .tags,
+  .car-card__more,
+  .car-card__price span { display: none; }
+  .car-card__body { padding: 10px; gap: 6px; }
+  .car-card__head { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .car-card__title { font-size: 0.9rem; line-height: 1.25; }
+  .car-card__year { font-size: 0.7rem; }
+  .car-card__specs { padding: 5px 0; font-size: 0.64rem; }
+  .car-card__price strong { font-size: 1.08rem; }
+  .car-card__actions { padding-top: 2px; }
+  .car-card__actions .btn { min-height: 36px; padding: 0 8px; gap: 6px; font-size: 0.8rem; }
+  .car-card__actions .btn svg { width: 15px; height: 15px; }
+  .car-card__cta-full { display: none; }
+  .car-card__cta-short { display: inline; }
+}
+
 @media (min-width: 640px) {
   .container { padding: 0 24px; }
   .brand__sub { display: inline; }
