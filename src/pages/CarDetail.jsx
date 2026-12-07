@@ -81,13 +81,6 @@ export default function CarDetail({ id }) {
     ['Руль', car.steering],
   ].filter(([, v]) => v);
 
-  const c = car.comment || {};
-  const comments = [
-    ['shield', 'Кузов', c.body],
-    ['wrench', 'Двигатель и КПП', c.engine],
-    ['doc', 'Юридическая чистота', c.legal],
-  ].filter(([, , v]) => v);
-
   const deals = [
     car.deal?.cash && ['cash', 'Наличные'],
     car.deal?.exchange && ['swap', 'Возможен обмен'],
@@ -137,27 +130,6 @@ export default function CarDetail({ id }) {
 
             <VideoBlock car={car} />
 
-            {(c.general || comments.length > 0) && (
-              <section className="card damke-comment">
-                <div className="section-title">
-                  <span className="avatar" aria-hidden="true">D</span>
-                  <div>
-                    <h2>Честно от Дамке</h2>
-                    <small className="muted">Личный осмотр перед публикацией</small>
-                  </div>
-                </div>
-                {c.general && <blockquote>«{c.general}»</blockquote>}
-                <ul className="damke-comment__list">
-                  {comments.map(([icon, label, text]) => (
-                    <li key={label}>
-                      <span className="damke-comment__icon"><Icon name={icon} size={17} /></span>
-                      <div><b>{label}</b><p>{text}</p></div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
             <section className="card">
               <div className="section-title"><Icon name="list" size={20} /><h2>Характеристики</h2></div>
               <dl className="specs">
@@ -195,11 +167,6 @@ export default function CarDetail({ id }) {
                   <Icon name="copy" size={16} /> Ссылка
                 </button>
               </div>
-              <ul className="trust-list">
-                <li><Icon name="check" size={16} /> Осмотр и тест-драйв в Бишкеке</li>
-                <li><Icon name="check" size={16} /> Проверка на СТО по вашему выбору</li>
-                <li><Icon name="check" size={16} /> Оформление сделки в день покупки</li>
-              </ul>
             </div>
           </aside>
         </div>

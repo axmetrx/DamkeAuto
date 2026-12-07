@@ -27,13 +27,6 @@ const SORTS = [
   { value: 'expensive', label: 'Сначала дороже' },
 ];
 
-const EDITORIAL_FACTS = [
-  { num: '01', title: 'Личный осмотр', text: 'Проверяем кузов, ЛКП и технику до публикации' },
-  { num: '02', title: 'Видеообзор авто', text: 'Показываем все нюансы в Reels и TikTok' },
-  { num: '03', title: 'Чистый учёт КР', text: 'Без залогов, арестов и скрытых проблем' },
-  { num: '04', title: 'Сделка за 1 день', text: 'Наличные или обмен на месте' },
-];
-
 const INITIAL = { q: '', status: 'all', budget: '', deals: [], sort: 'new' };
 const SCROLL_KEY = 'damke.catalog.scroll';
 
@@ -150,16 +143,6 @@ export default function Catalog() {
 
       <div className="container">
         <InstallBanner />
-
-        <div className="editorial-strip" aria-label="Принципы Damke Auto">
-          {EDITORIAL_FACTS.map((item) => (
-            <div className="editorial-strip__item" key={item.num}>
-              <span className="editorial-strip__num">{item.num}</span>
-              <b>{item.title}</b>
-              <span>{item.text}</span>
-            </div>
-          ))}
-        </div>
 
         <div className="section-head" id="catalog">
           <div>
