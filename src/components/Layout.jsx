@@ -7,21 +7,10 @@ import Icon from './Icon.jsx';
 
 const generalText = `${GREETING} Пишу с сайта Damke Auto.`;
 
-function BrandLogo() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 4.5h6.8c4.9 0 8.2 3.1 8.2 7.5s-3.3 7.5-8.2 7.5H5V4.5z" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" />
-      <path d="M5 21.5h13" stroke="#C83223" strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function Brand({ small = false }) {
   return (
     <a href="#/" className={`brand ${small ? 'brand--small' : ''}`} aria-label="Damke Auto — на главную">
-      <span className="brand__mark" aria-hidden="true">
-        <BrandLogo />
-      </span>
+      <img className="brand__mark" src="./icons/favicon.svg" alt="" aria-hidden="true" />
       <span className="brand__text">
         <span className="brand__name">DAMKE <b>AUTO</b></span>
         {!small && <span className="brand__sub">Бишкек</span>}

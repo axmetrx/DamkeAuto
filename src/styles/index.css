@@ -637,12 +637,10 @@ textarea.input {
 }
 
 .brand__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  background: var(--ink);
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   flex: none;
 }
 
@@ -671,7 +669,7 @@ textarea.input {
   color: var(--muted);
 }
 
-.brand--small .brand__mark { width: 30px; height: 30px; }
+.brand--small .brand__mark { width: 36px; height: 36px; border-radius: 9px; }
 
 .tabbar {
   position: fixed;
@@ -725,8 +723,6 @@ textarea.input {
 }
 
 .site-footer .brand { color: #fff; }
-.site-footer .brand__mark { background: #fff; }
-.site-footer .brand__mark path:first-child { stroke: #111; }
 .site-footer .brand__name b { color: var(--accent); }
 .site-footer .brand__sub { color: #8c887e; }
 .site-footer .muted { color: #8c887e; }
