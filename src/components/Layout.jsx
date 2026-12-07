@@ -7,10 +7,20 @@ import Icon from './Icon.jsx';
 
 const generalText = `${GREETING} Пишу с сайта Damke Auto.`;
 
+/** Логотип: светлый или тёмный — по теме устройства. */
+export function LogoImg(props) {
+  return (
+    <picture>
+      <source srcSet="./icons/icon-192-d.png" media="(prefers-color-scheme: dark)" />
+      <img src="./icons/icon-192-c.png" alt="" aria-hidden="true" {...props} />
+    </picture>
+  );
+}
+
 export function Brand({ small = false }) {
   return (
     <a href="#/" className={`brand ${small ? 'brand--small' : ''}`} aria-label="Damke Auto — на главную">
-      <img className="brand__mark" src="./icons/icon-192-c.png" alt="" aria-hidden="true" />
+      <LogoImg className="brand__mark" />
       <span className="brand__text">
         <span className="brand__name">DAMKE <b>AUTO</b></span>
         {!small && <span className="brand__sub">Бишкек</span>}
@@ -227,7 +237,7 @@ export function InstallBanner() {
   return (
     <>
       <div className="install-banner fade-in">
-        <img src="./icons/icon-192-c.png" alt="" width="42" height="42" />
+        <LogoImg width="42" height="42" />
         <div className="install-banner__text">
           <b>Приложение Damke Auto</b>
           <span>Новые авто — в один тап с экрана телефона</span>
