@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { BottomNav, InstallBanner, SiteFooter, SiteHeader } from './components/Layout.jsx';
+import { BottomNav, SiteFooter, SiteHeader } from './components/Layout.jsx';
 import { Loader, Toasts } from './components/ui.jsx';
 import {
   SettingsContext,
@@ -91,7 +91,6 @@ export default function App() {
         <SiteHeader path={path} />
         <main key={path} className="fade-up">{page}</main>
         <SiteFooter />
-        {!carMatch && <InstallBanner />}
         {!carMatch && <BottomNav path={path} />}
       </div>
     );
