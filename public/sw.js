@@ -3,7 +3,7 @@
  * Статика своего домена: stale-while-revalidate.
  * Сторонние запросы (WhatsApp, Instagram, TikTok, API) не трогаем.
  */
-const VERSION = 'damke-v15';
+const VERSION = 'damke-v16';
 const STATIC_CACHE = `${VERSION}-static`;
 const PRECACHE = [
   './',
