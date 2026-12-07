@@ -4,25 +4,10 @@ import { useSettings } from '../hooks/index.js';
 import { createLead, MAX_LEAD_PHOTOS, TARIFFS } from '../services/api.js';
 import { processPhoto } from '../utils/image.js';
 import { formatPhone, formatUSD, isValidKgPhone, normalizePhone } from '../utils/format.js';
-import { GREETING, instagramUrl, waLink } from '../utils/links.js';
+import { GREETING, waLink } from '../utils/links.js';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: CURRENT_YEAR - 1989 }, (_, i) => CURRENT_YEAR + 1 - i - 1);
-
-const STEPS = [
-  ['Заявка', 'Оставляете заявку на сайте — 30 секунд, без звонков.'],
-  ['Осмотр и цена', 'Смотрим машину, честно оцениваем рынок и согласуем цену на руки.'],
-  ['Видео и реклама', 'Снимаем обзор для Instagram и TikTok, ставим на сайт и площадки.'],
-  ['Сделка', 'Показываем покупателям, помогаем с оформлением. Вы получаете деньги.'],
-];
-
-const FAQ = [
-  ['Вы покупаете машины сами?', 'Нет. Мы продаём ваш автомобиль за вас: вы называете сумму на руки, мы находим покупателя. Наша комиссия — сверху этой суммы или по договорённости.'],
-  ['Нужно ли оставлять машину у вас?', 'Для тарифа «Комиссия» — желательно, на площадке её быстрее продать. Для видеообзора — нет, машина остаётся у вас.'],
-  ['Сколько времени занимает продажа?', 'Ликвидные авто по рыночной цене обычно уходят за 1–3 недели после выхода обзора.'],
-  ['Берёте машины в залоге или с проблемными документами?', 'Нет. Мы работаем только с юридически чистыми авто на учёте в КР — это наша репутация.'],
-  ['Привозите машины из-за рубежа?', 'Нет, импортом не занимаемся. Только местные машины от владельцев в Кыргызстане.'],
-];
 
 const EMPTY = { carName: '', year: '', price: '', tariff: 'commission', name: '', phone: '+996 ', comment: '', photos: [] };
 
@@ -62,11 +47,6 @@ export default function SellPage() {
   const set = (k) => (e) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
     setErrors((er) => ({ ...er, [k]: undefined }));
-  };
-
-  const chooseTariff = (t) => {
-    setForm((f) => ({ ...f, tariff: t }));
-    document.getElementById('sell-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const validate = () => {
@@ -133,74 +113,11 @@ export default function SellPage() {
   }
 
   return (
-    <div className="page">
-      <section className="hero hero--compact">
-        <div className="container">
-          <p className="hero__eyebrow"><Icon name="shield" size={15} /> Для владельцев авто</p>
-          <h1 className="hero__title">
-            Продадим вашу машину
-            <span> — вы получите деньги на руки</span>
-          </h1>
-          <p className="hero__lead">
-            Все условия — на этой странице. Выберите формат, оставьте заявку за 30 секунд, и мы свяжемся с вами в WhatsApp.
-          </p>
-          <dl className="hero__stats">
-            <div><dt>0 сом</dt><dd>предоплаты</dd></div>
-            <div><dt>1–3 нед.</dt><dd>средний срок</dd></div>
-            <div><dt>Reels</dt><dd>видеообзор авто</dd></div>
-          </dl>
-        </div>
-      </section>
-
+    <div className="page sell-page">
       <div className="container">
-        <div className="tariffs">
-          <article className={`tariff card ${form.tariff === 'review' ? 'is-selected' : ''}`}>
-            <div className="tariff__icon"><Icon name="video" size={24} /></div>
-            <h2>Рекламный видеообзор</h2>
-            <p className="tariff__price">{settings.reviewPrice}</p>
-            <ul>
-              <li><Icon name="check" size={16} /> Съёмка Reels / TikTok с вашей машиной</li>
-              <li><Icon name="check" size={16} /> Публикация в аккаунте Damke Auto и на сайте</li>
-              <li><Icon name="check" size={16} /> Звонки идут вам напрямую</li>
-              <li><Icon name="check" size={16} /> Машина остаётся у вас</li>
-            </ul>
-            <button type="button" className="btn btn--ghost btn--block" onClick={() => chooseTariff('review')}>
-              {form.tariff === 'review' ? <><Icon name="check" size={18} /> Выбрано</> : 'Выбрать обзор'}
-            </button>
-          </article>
-
-          <article className={`tariff card tariff--featured ${form.tariff === 'commission' ? 'is-selected' : ''}`}>
-            <span className="tariff__ribbon">Популярно</span>
-            <div className="tariff__icon"><Icon name="tag" size={24} /></div>
-            <h2>Продажа под ключ (Комиссия)</h2>
-            <p className="tariff__price">{settings.commissionPrice}</p>
-            <ul>
-              <li><Icon name="check" size={16} /> Постановка на площадку Damke Auto</li>
-              <li><Icon name="check" size={16} /> Видеообзор и полная предпродажная презентация</li>
-              <li><Icon name="check" size={16} /> Принимаем звонки и показываем клиентам</li>
-              <li><Icon name="check" size={16} /> Помогаем с оформлением сделки</li>
-            </ul>
-            <button type="button" className="btn btn--primary btn--block" onClick={() => chooseTariff('commission')}>
-              {form.tariff === 'commission' ? <><Icon name="check" size={18} /> Выбрано</> : 'Выбрать комиссию'}
-            </button>
-          </article>
-        </div>
-
-        <section className="steps">
-          <h2>Как это работает</h2>
-          <ol>
-            {STEPS.map(([t, d], i) => (
-              <li key={t}>
-                <span className="steps__num">{i + 1}</span>
-                <div><b>{t}</b><p>{d}</p></div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <form className="card sell-form" id="sell-form" onSubmit={submit} noValidate>
-          <h2>Заявка за 30 секунд</h2>
-          <p className="muted">Без звонков — ответим в WhatsApp.</p>
+          <h1>Подать заявку</h1>
+          <p className="muted">Расскажите о машине — ответим в WhatsApp.</p>
 
           <div className="field">
             <span className="label">Тариф</span>
@@ -301,21 +218,6 @@ export default function SellPage() {
           <p className="fine-print">Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанному номеру.</p>
         </form>
 
-        <section className="faq">
-          <h2>Частые вопросы</h2>
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="faq__item">
-              <summary>{q}<Icon name="down" size={18} /></summary>
-              <p>{a}</p>
-            </details>
-          ))}
-          {settings.instagram && (
-            <p className="muted faq__more">
-              Примеры наших обзоров — в{' '}
-              <a href={instagramUrl(settings.instagram)} target="_blank" rel="noopener noreferrer">Instagram @{settings.instagram}</a>.
-            </p>
-          )}
-        </section>
       </div>
     </div>
   );
