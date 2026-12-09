@@ -3,11 +3,12 @@ import CarCard from '../components/CarCard.jsx';
 import Icon from '../components/Icon.jsx';
 import { InstallBanner } from '../components/Layout.jsx';
 import { EmptyState, Loader } from '../components/ui.jsx';
-import { useApi, useSessionState } from '../hooks/index.js';
+import { useApi, useSessionState, useSettings } from '../hooks/index.js';
+import { GREETING, waLink } from '../utils/links.js';
 import { listPublicCars } from '../services/api.js';
 import { carTitle, plural } from '../utils/format.js';
 import { matchesQuery, searchIndex } from '../utils/search.js';
-import { baseModel, cyrillicOf, normalizeCar } from '../utils/carModels.js';
+import { OTHER_BRANDS, POPULAR_BRANDS, baseModel, cyrillicOf, modelsOf, normalizeCar } from '../utils/carModels.js';
 
 const brandOf = (c) => normalizeCar(c.brand, c.model).brand;
 const modelOf = (c) => {
@@ -39,6 +40,7 @@ const SCROLL_KEY = 'damke.catalog.scroll';
 
 export default function Catalog() {
   const { data: cars, loading } = useApi(listPublicCars);
+  const settings = useSettings();
   const [f, setF] = useSessionState('damke.catalog.filters.v3', INITIAL);
   const set = (patch) => setF((prev) => ({ ...prev, ...patch }));
 
@@ -91,12 +93,21 @@ export default function Catalog() {
     };
   }, [cars]);
 
-  // Марки и модели — только те, что реально есть в каталоге, с количеством
+  // Марки и модели: сначала те, что есть в наличии (с количеством), ниже — все остальные
   const brandOptions = useMemo(() => countBy(cars || [], brandOf), [cars]);
+  const restBrands = useMemo(() => {
+    const have = new Set(brandOptions.map(([b]) => b));
+    return [...POPULAR_BRANDS, ...OTHER_BRANDS].filter((b) => !have.has(b));
+  }, [brandOptions]);
   const modelOptions = useMemo(
     () => (f.brand ? countBy((cars || []).filter((c) => brandOf(c) === f.brand), modelOf) : []),
     [cars, f.brand]
   );
+  const restModels = useMemo(() => {
+    const have = new Set(modelOptions.map(([m]) => m));
+    return modelsOf(f.brand).filter((m) => !have.has(m));
+  }, [modelOptions, f.brand]);
+  const wanted = [f.brand, f.model].filter(Boolean).join(' ');
   const years = useMemo(() => {
     const ys = (cars || []).map((c) => Number(c.year)).filter(Boolean);
     if (!ys.length) return [];
@@ -136,7 +147,14 @@ export default function Catalog() {
             <span className="sr-only">Марка</span>
             <select value={f.brand} onChange={(e) => set({ brand: e.target.value, model: '' })}>
               <option value="">Все марки</option>
-              {brandOptions.map(([b, n]) => <option key={b} value={b}>{b} ({n})</option>)}
+              {brandOptions.length > 0 && (
+                <optgroup label="В наличии">
+                  {brandOptions.map(([b, n]) => <option key={b} value={b}>{b} ({n})</option>)}
+                </optgroup>
+              )}
+              <optgroup label="Другие марки">
+                {restBrands.map((b) => <option key={b} value={b}>{b}</option>)}
+              </optgroup>
             </select>
             <Icon name="down" size={16} />
           </label>
@@ -144,7 +162,16 @@ export default function Catalog() {
             <span className="sr-only">Модель</span>
             <select value={f.model} onChange={(e) => set({ model: e.target.value })} disabled={!f.brand}>
               <option value="">{f.brand ? 'Все модели' : 'Модель'}</option>
-              {modelOptions.map(([m, n]) => <option key={m} value={m}>{m} ({n})</option>)}
+              {modelOptions.length > 0 && (
+                <optgroup label="В наличии">
+                  {modelOptions.map(([m, n]) => <option key={m} value={m}>{m} ({n})</option>)}
+                </optgroup>
+              )}
+              {restModels.length > 0 && (
+                <optgroup label="Все модели">
+                  {restModels.map((m) => <option key={m} value={m}>{m}</option>)}
+                </optgroup>
+              )}
             </select>
             <Icon name="down" size={16} />
           </label>
@@ -232,9 +259,25 @@ export default function Catalog() {
           </div>
         ) : (
           <EmptyState
-            title="Ничего не нашли"
-            text="Попробуйте изменить фильтры — или напишите нам, подберём машину под ваш бюджет."
-            action={<button type="button" className="btn btn--primary" onClick={() => setF(INITIAL)}>Сбросить фильтры</button>}
+            title={wanted ? `${wanted} сейчас нет в продаже` : 'Ничего не нашли'}
+            text={wanted
+              ? 'Напишите нам в WhatsApp — подберём такую машину под ваш бюджет и сообщим, как появится.'
+              : 'Попробуйте изменить фильтры — или напишите нам, подберём машину под ваш бюджет.'}
+            action={
+              <div className="empty__actions">
+                {wanted && (
+                  <a
+                    className="btn btn--wa"
+                    href={waLink(settings.whatsapp, `${GREETING} Ищу ${wanted}${f.budget ? ` до $${f.budget}` : ''}. Подберёте?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="whatsapp" size={18} /> Подобрать {wanted}
+                  </a>
+                )}
+                <button type="button" className={`btn ${wanted ? 'btn--ghost' : 'btn--primary'}`} onClick={() => setF(INITIAL)}>Сбросить фильтры</button>
+              </div>
+            }
           />
         )}
 
