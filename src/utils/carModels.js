@@ -1,84 +1,122 @@
-// Справочник марок и моделей — чтобы клиенты выбирали из списка, а не писали «камри 50» как получится.
+// Справочник всех марок и моделей мира (429 марок, ~5000 моделей) — src/data/cars.json.
+// Источник: открытая база cars-base.ru (каталог auto.ru). Обновить: node scripts/update-cars.mjs
+// Клиенты выбирают марку и модель из списка, а написание в объявлениях приводится к справочнику:
+// «тойота камри 50» → «Toyota Camry 50».
+
+import DATA from '../data/cars.json';
 import { ALIASES } from './search.js';
 
-// Порядок марок: сначала самые частые на рынке КР, дальше по алфавиту.
+/** Самые частые марки на рынке КР — показываем первыми. */
+export const POPULAR_BRANDS = [
+  'Toyota', 'Lexus', 'Honda', 'Hyundai', 'Kia', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Nissan',
+  'Mitsubishi', 'Subaru', 'Mazda', 'Chevrolet', 'Daewoo', 'LiXiang', 'BYD', 'Zeekr', 'Geely', 'Chery',
+  'Haval', 'Changan', 'Tesla', 'Lada', 'Land Rover', 'Porsche',
+];
 
-export const CAR_MODELS = {
-  Toyota: [
-    'Camry', 'Corolla', 'Prius', 'RAV4', 'Land Cruiser', 'Land Cruiser Prado', 'Highlander', 'Alphard',
-    'Estima', 'Avalon', 'Venza', 'Harrier', 'Ipsum', 'Noah', 'Voxy', 'Sienna', 'Mark II', 'Mark X', 'Crown',
-    'Auris', 'Vitz', 'Yaris', 'Wish', 'Allion', 'Premio', 'Aqua', 'C-HR', 'Fortuner', 'Hilux', 'Tundra',
-    'Tacoma', '4Runner', 'Sequoia', 'FJ Cruiser', 'bZ4X', 'Sai',
-  ],
-  Lexus: ['RX', 'ES', 'GX', 'LX', 'NX', 'IS', 'GS', 'LS', 'UX', 'CT', 'RC', 'LM'],
-  Honda: [
-    'Fit', 'Jazz', 'Civic', 'Accord', 'CR-V', 'HR-V', 'Odyssey', 'Stepwgn', 'Stream', 'Elysion', 'Insight',
-    'Freed', 'Vezel', 'Pilot', 'Inspire', 'Shuttle', 'e:NS1', 'e:NP1', 'M-NV',
-  ],
-  Hyundai: [
-    'Sonata', 'Elantra', 'Avante', 'Accent', 'Solaris', 'Tucson', 'Santa Fe', 'Palisade', 'Grandeur', 'Creta',
-    'Starex', 'Staria', 'Porter', 'i30', 'i40', 'Ioniq', 'Ioniq 5', 'Ioniq 6', 'Kona', 'Venue', 'Genesis',
-  ],
-  Kia: [
-    'K5', 'K7', 'K8', 'K3', 'Optima', 'Rio', 'Cerato', 'Sportage', 'Sorento', 'Carnival', 'Seltos', 'Soul',
-    'Mohave', 'Stinger', 'Morning', 'Ray', 'Niro', 'EV6', 'EV9', 'Bongo',
-  ],
-  'Mercedes-Benz': [
-    'A-Class', 'C-Class', 'E-Class', 'S-Class', 'CLA', 'CLS', 'GLA', 'GLC', 'GLE', 'GLS', 'G-Class', 'ML',
-    'GL', 'V-Class', 'Vito', 'Sprinter', 'EQE', 'EQS',
-  ],
-  BMW: ['1 Series', '3 Series', '5 Series', '7 Series', 'X1', 'X3', 'X4', 'X5', 'X6', 'X7', 'i3', 'iX', 'i4', 'M5'],
-  Audi: ['A3', 'A4', 'A6', 'A8', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron', 'Q4 e-tron'],
-  Volkswagen: ['Passat', 'Passat CC', 'Jetta', 'Golf', 'Polo', 'Tiguan', 'Touareg', 'Touran', 'Sharan', 'Multivan', 'Transporter', 'ID.4', 'ID.6'],
-  Nissan: [
-    'Teana', 'Altima', 'X-Trail', 'Qashqai', 'Murano', 'Pathfinder', 'Patrol', 'Juke', 'Note', 'Tiida',
-    'Almera', 'Sunny', 'Serena', 'Elgrand', 'Leaf', 'Cube', 'March', 'Primera', 'Navara',
-  ],
-  Mitsubishi: ['Outlander', 'Pajero', 'Pajero Sport', 'Lancer', 'ASX', 'Delica', 'Galant', 'L200', 'Eclipse Cross', 'Colt'],
-  Subaru: ['Forester', 'Outback', 'Legacy', 'Impreza', 'XV', 'Tribeca', 'Levorg'],
-  Mazda: ['Mazda3', 'Mazda6', 'CX-5', 'CX-7', 'CX-9', 'CX-30', 'Demio', 'MPV', 'Premacy', 'Tribute'],
-  Chevrolet: ['Malibu', 'Cruze', 'Cobalt', 'Lacetti', 'Spark', 'Captiva', 'Tracker', 'Equinox', 'Tahoe', 'Nexia', 'Gentra', 'Damas', 'Onix', 'Monza', 'Bolt'],
-  Daewoo: ['Matiz', 'Nexia', 'Gentra', 'Lacetti', 'Damas', 'Labo', 'Lanos'],
-  LiXiang: ['L6', 'L7', 'L8', 'L9', 'One', 'Mega'],
-  BYD: ['Song Plus', 'Song L', 'Han', 'Tang', 'Qin Plus', 'Seal', 'Atto 3', 'Yuan Plus', 'Dolphin', 'Destroyer 05', 'Seagull'],
-  Zeekr: ['001', '007', '009', 'X', '7X'],
-  Geely: ['Monjaro', 'Coolray', 'Atlas', 'Tugella', 'Emgrand', 'Okavango', 'Galaxy L7', 'Preface'],
-  Chery: ['Tiggo 4', 'Tiggo 7', 'Tiggo 8', 'Arrizo 8', 'Omoda C5'],
-  Haval: ['Jolion', 'H6', 'F7', 'Dargo', 'H9', 'M6'],
-  Changan: ['CS35 Plus', 'CS55 Plus', 'CS75 Plus', 'UNI-K', 'UNI-V', 'Eado'],
-  Tesla: ['Model 3', 'Model Y', 'Model S', 'Model X'],
-  Lada: ['Granta', 'Vesta', 'Priora', 'Kalina', 'Niva', 'Niva Travel', 'Largus', 'XRAY', '2107', '2114'],
-  Genesis: ['G70', 'G80', 'G90', 'GV70', 'GV80'],
-  Infiniti: ['QX50', 'QX56', 'QX60', 'QX70', 'QX80', 'FX35', 'G25', 'Q50'],
-  Acura: ['MDX', 'RDX', 'TLX', 'TSX'],
-  Suzuki: ['Swift', 'Vitara', 'Grand Vitara', 'SX4', 'Jimny'],
-  Ford: ['Focus', 'Fusion', 'Mondeo', 'Escape', 'Explorer', 'Edge', 'Transit', 'Ranger', 'Mustang'],
-  Opel: ['Astra', 'Vectra', 'Zafira', 'Omega', 'Corsa', 'Insignia'],
-  Skoda: ['Octavia', 'Superb', 'Rapid', 'Kodiaq', 'Karoq'],
-  Volvo: ['XC60', 'XC90', 'XC40', 'S60', 'S80', 'S90'],
-  'Land Rover': ['Range Rover', 'Range Rover Sport', 'Range Rover Evoque', 'Range Rover Velar', 'Discovery', 'Discovery Sport', 'Defender'],
-  Porsche: ['Cayenne', 'Macan', 'Panamera', 'Taycan', '911'],
-  Jeep: ['Grand Cherokee', 'Cherokee', 'Compass', 'Wrangler'],
-  SsangYong: ['Rexton', 'Kyron', 'Actyon', 'Tivoli', 'Korando'],
-  Renault: ['Logan', 'Duster', 'Sandero', 'Megane', 'Kaptur', 'Arkana'],
-  Peugeot: ['301', '308', '408', '3008', '5008'],
-  Daihatsu: ['Terios', 'Move', 'Tanto', 'Mira'],
-};
+const lc = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').trim();
+const squash = (s) => lc(s).replace(/[\s\-_.]+/g, '');
 
-export const BRANDS = Object.keys(CAR_MODELS);
+const BRAND_INFO = new Map(); // марка → { aliases, models: [{ name, ru }] }
+const BRAND_KEYS = new Map(); // любое написание марки (сжатое) → марка
+for (const [name, aliases, models] of DATA) {
+  BRAND_INFO.set(name, { ru: aliases.split('|').find((a) => /[а-яё]/i.test(a)) || '', models: models.map(([n, ru]) => ({ name: n, ru: ru || '' })) });
+  for (const a of [name, ...aliases.split('|')]) if (a && !BRAND_KEYS.has(squash(a))) BRAND_KEYS.set(squash(a), name);
+}
 
-/** Модели марки (пустой массив, если марки нет в справочнике). */
-export const modelsOf = (brand) => CAR_MODELS[brand] || [];
+/** Все марки по алфавиту. */
+export const BRANDS = DATA.map((b) => b[0]);
+/** Остальные марки (без популярных) — для второй группы в списке. */
+export const OTHER_BRANDS = BRANDS.filter((b) => !POPULAR_BRANDS.includes(b));
 
-/** «Land Rover Range Rover 2» → { brand: 'Land Rover', model: 'Range Rover 2' } — учитывает марки из двух слов. */
+/** Модели марки по алфавиту (пустой массив, если марки нет в справочнике). */
+export const modelsOf = (brand) => BRAND_INFO.get(brand)?.models.map((m) => m.name) || [];
+
+/** Русское название модели («Camry» → «Камри») — для поиска. */
+export function cyrillicOf(brand, model) {
+  const b = BRAND_INFO.get(brand);
+  if (!b) return '';
+  const m = b.models.find((x) => lc(x.name) === lc(model));
+  return [b.ru, m?.ru].filter(Boolean).join(' ');
+}
+
+/** «Land Rover Range Rover 2» → { brand: 'Land Rover', model: 'Range Rover 2' } — учитывает марки из нескольких слов. */
 export function splitCarName(name) {
   const s = String(name || '').trim();
-  const brand = [...BRANDS]
-    .sort((a, b) => b.length - a.length)
-    .find((b) => s.toLowerCase() === b.toLowerCase() || s.toLowerCase().startsWith(`${b.toLowerCase()} `));
-  if (brand) return { brand, model: s.slice(brand.length).trim() };
-  const [first = '', ...rest] = s.split(/\s+/);
-  return { brand: first, model: rest.join(' ') };
+  const words = s.split(/\s+/);
+  for (let n = Math.min(4, words.length); n >= 1; n--) {
+    const brand = BRAND_KEYS.get(squash(words.slice(0, n).join(' ')));
+    if (brand) return { brand, model: words.slice(n).join(' ') };
+  }
+  return { brand: words[0] || '', model: words.slice(1).join(' ') };
+}
+
+/* ── Приведение написания к справочнику ── */
+
+/** Короткие народные названия → полное название модели. */
+const MODEL_SHORT = { prado: 'land cruiser prado' };
+
+/** Русское начало строки → латиница по словарю синонимов («камри 50» → «camry 50»). */
+function delocalize(s) {
+  const t = lc(s);
+  let hit = [...ALIASES]
+    .sort((a, b) => b[0].length - a[0].length)
+    .find(([ru]) => t === ru || t.startsWith(`${ru} `) || (t.startsWith(ru) && /^[а-я]+$/.test(t.split(' ')[0])));
+  if (!hit) return t;
+  if (MODEL_SHORT[hit[1]]) hit = [hit[0], MODEL_SHORT[hit[1]]];
+  const restStart = hit[0].includes(' ') ? hit[0].length : t.split(' ')[0].length;
+  return `${hit[1]}${t.slice(restStart)}`;
+}
+
+/** Каноническая марка: «тойота», «TOYOTA», «мерс», «Лада» → Toyota / Mercedes-Benz / Lada. Неизвестная — как есть. */
+export function canonBrand(brand) {
+  const raw = String(brand || '').trim();
+  if (!raw) return '';
+  const variants = [raw, delocalize(raw)];
+  for (const v of variants) {
+    const exact = BRAND_KEYS.get(squash(v));
+    if (exact) return exact;
+  }
+  // сокращения («мерс», «фольц») — только среди популярных, чтобы не промахнуться
+  for (const v of variants) {
+    const k = squash(v);
+    if (k.length < 3) continue;
+    const found = POPULAR_BRANDS.find((b) => squash(b).startsWith(k));
+    if (found) return found;
+  }
+  return raw;
+}
+
+/** Каноническая модель: «камри 50» → «Camry 50», «rav4» → «RAV4». Неизвестная — как есть. */
+export function canonModel(brand, model) {
+  const raw = String(model || '').trim();
+  const list = BRAND_INFO.get(brand)?.models;
+  if (!raw || !list) return raw;
+  for (const [i, variant] of [lc(raw), delocalize(raw)].entries()) {
+    let best = null;
+    let bestLen = 0;
+    for (const m of list) {
+      for (const key of [m.name, m.ru]) {
+        const k = lc(key);
+        if (k && k.length > bestLen && (variant === k || variant.startsWith(`${k} `))) {
+          best = m.name;
+          bestLen = k.length;
+        }
+      }
+    }
+    if (best) return `${best}${(i === 0 ? raw : variant).slice(bestLen)}`;
+  }
+  return raw;
+}
+
+const cache = new Map();
+/** { brand, model } в каноническом написании. */
+export function normalizeCar(brand, model) {
+  const key = `${brand}\u0000${model}`;
+  if (!cache.has(key)) {
+    const b = canonBrand(brand);
+    cache.set(key, { brand: b, model: canonModel(b, model) });
+  }
+  return cache.get(key);
 }
 
 /**
@@ -88,65 +126,14 @@ export function splitCarName(name) {
 export function baseModel(brand, model) {
   const m = String(model || '').trim();
   const known = modelsOf(brand)
-    .filter((k) => m.toLowerCase() === k.toLowerCase() || m.toLowerCase().startsWith(`${k.toLowerCase()} `))
+    .filter((k) => lc(m) === lc(k) || lc(m).startsWith(`${lc(k)} `))
     .sort((a, b) => b.length - a.length)[0];
   if (known) return known;
-  // Mercedes: «E 200», «S500 4MATIC» → E-Class / S-Class
-  const mb = brand === 'Mercedes-Benz' && m.match(/^([ACESGV])[\s-]?\d/i);
-  if (mb) return `${mb[1].toUpperCase()}-Class`;
+  // Mercedes: «E 200», «S500 4MATIC», «E-Class» → E-Класс / S-Класс
+  const mb = brand === 'Mercedes-Benz' && m.match(/^([ABCEGSV])(?:[\s-]?\d|[\s-]?(?:class|класс)\b)/i);
+  if (mb) {
+    const cls = `${mb[1].toUpperCase()}-Класс`;
+    if (modelsOf(brand).includes(cls)) return cls;
+  }
   return m;
-}
-
-/* ── Приведение написания к справочнику: «тойота» → Toyota, «камри 50» → Camry 50 ── */
-
-const lc = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').trim();
-
-/** Короткие народные названия → полное название модели. */
-const MODEL_SHORT = { prado: 'land cruiser prado', 'g-class': 'g-class' };
-
-/** Переводит русское начало строки в латиницу по словарю синонимов («камри 50» → «camry 50»). */
-function delocalize(s) {
-  const t = lc(s);
-  let hit = [...ALIASES]
-    .sort((a, b) => b[0].length - a[0].length)
-    .find(([ru]) => t === ru || t.startsWith(`${ru} `) || (t.startsWith(ru) && /^[а-я]+$/.test(t.split(' ')[0])));
-  if (!hit) return t;
-  if (MODEL_SHORT[hit[1]]) hit = [hit[0], MODEL_SHORT[hit[1]]];
-  const first = t.split(' ')[0];
-  const restStart = hit[0].includes(' ') ? hit[0].length : first.length;
-  return `${hit[1]}${t.slice(restStart)}`;
-}
-
-/** Каноническая марка: «тойота», «TOYOTA», «мерс» → Toyota / Mercedes-Benz. Неизвестная — как есть. */
-export function canonBrand(brand) {
-  const raw = String(brand || '').trim();
-  if (!raw) return '';
-  for (const variant of [lc(raw), delocalize(raw)]) {
-    const v = variant.replace(/[\s-]+/g, '');
-    const found = BRANDS.find((b) => {
-      const k = b.toLowerCase().replace(/[\s-]+/g, '');
-      return k === v || (v.length >= 3 && k.startsWith(v));
-    });
-    if (found) return found;
-  }
-  return raw;
-}
-
-/** Каноническая модель: «камри 50» → «Camry 50», «rav4» → «RAV4». Неизвестная — как есть. */
-export function canonModel(brand, model) {
-  const raw = String(model || '').trim();
-  const list = modelsOf(brand);
-  for (const [i, variant] of [lc(raw), delocalize(raw)].entries()) {
-    const known = list
-      .filter((k) => variant === k.toLowerCase() || variant.startsWith(`${k.toLowerCase()} `))
-      .sort((a, b) => b.length - a.length)[0];
-    if (known) return `${known}${(i === 0 ? raw : variant).slice(known.length)}`;
-  }
-  return raw;
-}
-
-/** { brand, model } в каноническом написании. */
-export function normalizeCar(brand, model) {
-  const b = canonBrand(brand);
-  return { brand: b, model: canonModel(b, model) };
 }

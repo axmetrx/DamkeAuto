@@ -7,7 +7,7 @@ import { useApi, useSessionState } from '../hooks/index.js';
 import { listPublicCars } from '../services/api.js';
 import { carTitle, plural } from '../utils/format.js';
 import { matchesQuery, searchIndex } from '../utils/search.js';
-import { baseModel, normalizeCar } from '../utils/carModels.js';
+import { baseModel, cyrillicOf, normalizeCar } from '../utils/carModels.js';
 
 const brandOf = (c) => normalizeCar(c.brand, c.model).brand;
 const modelOf = (c) => {
@@ -64,7 +64,8 @@ export default function Catalog() {
       if (budget && c.price > budget) return false;
       if (f.deals.some((d) => !c.deal?.[d])) return false;
       if (f.q.trim()) {
-        const index = searchIndex(`${carTitle(c)} ${c.year} ${c.body} ${c.fuel} ${c.color} ${c.transmission}`);
+        const n = normalizeCar(c.brand, c.model);
+        const index = searchIndex(`${carTitle(c)} ${cyrillicOf(n.brand, baseModel(n.brand, n.model))} ${c.year} ${c.body} ${c.fuel} ${c.color} ${c.transmission}`);
         if (!matchesQuery(index, f.q)) return false;
       }
       return true;

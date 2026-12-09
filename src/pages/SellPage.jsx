@@ -3,7 +3,7 @@ import Icon from '../components/Icon.jsx';
 import { useSettings } from '../hooks/index.js';
 import { createLead, MAX_LEAD_PHOTOS, TARIFFS } from '../services/api.js';
 import { processPhoto } from '../utils/image.js';
-import { BRANDS, modelsOf } from '../utils/carModels.js';
+import { OTHER_BRANDS, POPULAR_BRANDS, modelsOf } from '../utils/carModels.js';
 import { formatPhone, formatUSD, isValidKgPhone, normalizePhone } from '../utils/format.js';
 import { GREETING, waLink } from '../utils/links.js';
 
@@ -155,8 +155,13 @@ export default function SellPage() {
               <div className="select select--full">
                 <select id="brand" className={errors.brand ? 'is-invalid' : ''} value={form.brand} onChange={onBrand}>
                   <option value="">Выберите марку</option>
-                  {BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
-                  <option value={OTHER}>Другая марка</option>
+                  <optgroup label="Популярные">
+                    {POPULAR_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                  </optgroup>
+                  <optgroup label="Все марки A–Z">
+                    {OTHER_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                  </optgroup>
+                  <option value={OTHER}>Нет в списке</option>
                 </select>
                 <Icon name="down" size={16} />
               </div>
@@ -175,7 +180,7 @@ export default function SellPage() {
                     <select id="model" className={errors.model ? 'is-invalid' : ''} value={form.model} onChange={set('model')} disabled={!form.brand}>
                       <option value="">{form.brand ? 'Выберите модель' : 'Сначала марку'}</option>
                       {models.map((m) => <option key={m} value={m}>{m}</option>)}
-                      {form.brand && <option value={OTHER}>Другая модель</option>}
+                      {form.brand && <option value={OTHER}>Нет в списке</option>}
                     </select>
                     <Icon name="down" size={16} />
                   </div>
