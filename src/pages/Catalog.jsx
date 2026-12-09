@@ -7,6 +7,13 @@ import { useApi, useSessionState } from '../hooks/index.js';
 import { listPublicCars } from '../services/api.js';
 import { carTitle, plural } from '../utils/format.js';
 import { matchesQuery, searchIndex } from '../utils/search.js';
+import { baseModel, normalizeCar } from '../utils/carModels.js';
+
+const brandOf = (c) => normalizeCar(c.brand, c.model).brand;
+const modelOf = (c) => {
+  const n = normalizeCar(c.brand, c.model);
+  return baseModel(n.brand, n.model);
+};
 
 const STATUS_FILTERS = [
   { value: 'all', label: 'Все' },
@@ -27,12 +34,12 @@ const SORTS = [
   { value: 'expensive', label: 'Сначала дороже' },
 ];
 
-const INITIAL = { q: '', status: 'all', budget: '', deals: [], sort: 'new' };
+const INITIAL = { q: '', brand: '', model: '', yearFrom: '', yearTo: '', status: 'all', budget: '', deals: [], sort: 'new' };
 const SCROLL_KEY = 'damke.catalog.scroll';
 
 export default function Catalog() {
   const { data: cars, loading } = useApi(listPublicCars);
-  const [f, setF] = useSessionState('damke.catalog.filters.v2', INITIAL);
+  const [f, setF] = useSessionState('damke.catalog.filters.v3', INITIAL);
   const set = (patch) => setF((prev) => ({ ...prev, ...patch }));
 
   // Возврат из карточки — на ту же позицию прокрутки
@@ -49,6 +56,10 @@ export default function Catalog() {
     if (!cars) return [];
     const budget = Number(f.budget) || 0;
     const list = cars.filter((c) => {
+      if (f.brand && brandOf(c) !== f.brand) return false;
+      if (f.model && modelOf(c) !== f.model) return false;
+      if (f.yearFrom && Number(c.year) < Number(f.yearFrom)) return false;
+      if (f.yearTo && Number(c.year) > Number(f.yearTo)) return false;
       if (f.status !== 'all' && c.status !== f.status) return false;
       if (budget && c.price > budget) return false;
       if (f.deals.some((d) => !c.deal?.[d])) return false;
@@ -79,6 +90,19 @@ export default function Catalog() {
     };
   }, [cars]);
 
+  // Марки и модели — только те, что реально есть в каталоге, с количеством
+  const brandOptions = useMemo(() => countBy(cars || [], brandOf), [cars]);
+  const modelOptions = useMemo(
+    () => (f.brand ? countBy((cars || []).filter((c) => brandOf(c) === f.brand), modelOf) : []),
+    [cars, f.brand]
+  );
+  const years = useMemo(() => {
+    const ys = (cars || []).map((c) => Number(c.year)).filter(Boolean);
+    if (!ys.length) return [];
+    const max = Math.max(...ys);
+    return Array.from({ length: max - Math.min(...ys) + 1 }, (_, i) => max - i);
+  }, [cars]);
+
   const toggleDeal = (d) =>
     set({ deals: f.deals.includes(d) ? f.deals.filter((x) => x !== d) : [...f.deals, d] });
 
@@ -104,6 +128,41 @@ export default function Catalog() {
               </button>
             )}
           </div>
+        </div>
+
+        <div className="cat-pick">
+          <label className="select select--full">
+            <span className="sr-only">Марка</span>
+            <select value={f.brand} onChange={(e) => set({ brand: e.target.value, model: '' })}>
+              <option value="">Все марки</option>
+              {brandOptions.map(([b, n]) => <option key={b} value={b}>{b} ({n})</option>)}
+            </select>
+            <Icon name="down" size={16} />
+          </label>
+          <label className="select select--full">
+            <span className="sr-only">Модель</span>
+            <select value={f.model} onChange={(e) => set({ model: e.target.value })} disabled={!f.brand}>
+              <option value="">{f.brand ? 'Все модели' : 'Модель'}</option>
+              {modelOptions.map(([m, n]) => <option key={m} value={m}>{m} ({n})</option>)}
+            </select>
+            <Icon name="down" size={16} />
+          </label>
+          <label className="select select--full">
+            <span className="sr-only">Год от</span>
+            <select value={f.yearFrom} onChange={(e) => set({ yearFrom: e.target.value })}>
+              <option value="">Год от</option>
+              {years.filter((y) => !f.yearTo || y <= Number(f.yearTo)).map((y) => <option key={y} value={y}>от {y}</option>)}
+            </select>
+            <Icon name="down" size={16} />
+          </label>
+          <label className="select select--full">
+            <span className="sr-only">Год до</span>
+            <select value={f.yearTo} onChange={(e) => set({ yearTo: e.target.value })}>
+              <option value="">Год до</option>
+              {years.filter((y) => !f.yearFrom || y >= Number(f.yearFrom)).map((y) => <option key={y} value={y}>до {y}</option>)}
+            </select>
+            <Icon name="down" size={16} />
+          </label>
         </div>
 
         <div className="cat-filters chips chips--scroll" role="group" aria-label="Фильтры">
@@ -192,4 +251,14 @@ export default function Catalog() {
     </div>
   );
 
+}
+
+/** [[значение, количество], …] по алфавиту, без пустых. */
+function countBy(list, key) {
+  const map = new Map();
+  for (const item of list) {
+    const k = key(item);
+    if (k) map.set(k, (map.get(k) || 0) + 1);
+  }
+  return [...map].sort((a, b) => a[0].localeCompare(b[0], 'ru'));
 }

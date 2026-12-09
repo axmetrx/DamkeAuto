@@ -3,13 +3,16 @@ import Icon from '../components/Icon.jsx';
 import { useSettings } from '../hooks/index.js';
 import { createLead, MAX_LEAD_PHOTOS, TARIFFS } from '../services/api.js';
 import { processPhoto } from '../utils/image.js';
+import { BRANDS, modelsOf } from '../utils/carModels.js';
 import { formatPhone, formatUSD, isValidKgPhone, normalizePhone } from '../utils/format.js';
 import { GREETING, waLink } from '../utils/links.js';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: CURRENT_YEAR - 1989 }, (_, i) => CURRENT_YEAR + 1 - i - 1);
 
-const EMPTY = { carName: '', year: '', price: '', tariff: 'commission', name: '', phone: '+996 ', comment: '', photos: [] };
+const OTHER = '__other';
+
+const EMPTY = { brand: '', brandOther: '', model: '', modelOther: '', gen: '', year: '', price: '', tariff: 'commission', name: '', phone: '+996 ', comment: '', photos: [] };
 
 export default function SellPage() {
   const settings = useSettings();
@@ -49,9 +52,23 @@ export default function SellPage() {
     setErrors((er) => ({ ...er, [k]: undefined }));
   };
 
+  const onBrand = (e) => {
+    const brand = e.target.value;
+    setForm((f) => ({ ...f, brand, model: '', modelOther: '' }));
+    setErrors((er) => ({ ...er, brand: undefined, model: undefined }));
+  };
+
+  const brandName = form.brand === OTHER ? form.brandOther.trim() : form.brand;
+  const modelName = form.brand === OTHER || form.model === OTHER ? form.modelOther.trim() : form.model;
+  const carName = [brandName, modelName, form.gen.trim()].filter(Boolean).join(' ');
+  const models = form.brand && form.brand !== OTHER ? modelsOf(form.brand) : [];
+
   const validate = () => {
     const e = {};
-    if (form.carName.trim().length < 2) e.carName = 'Например: Toyota Camry 50';
+    if (!form.brand) e.brand = 'Выберите марку';
+    else if (form.brand === OTHER && brandName.length < 2) e.brand = 'Напишите марку';
+    if (form.brand && form.brand !== OTHER && !form.model) e.model = 'Выберите модель';
+    else if ((form.brand === OTHER || form.model === OTHER) && !modelName) e.model = 'Напишите модель';
     if (!form.year) e.year = 'Выберите год';
     if (!(Number(form.price) > 0)) e.price = 'Сумма, которую хотите получить';
     if (form.name.trim().length < 2) e.name = 'Как к вам обращаться?';
@@ -66,7 +83,7 @@ export default function SellPage() {
     setSending(true);
     try {
       const lead = await createLead(
-        { ...form, phone: normalizePhone(form.phone) },
+        { ...form, carName, phone: normalizePhone(form.phone) },
         { onProgress: (n, total) => setUploading({ done: n, total }) }
       );
       setDone(lead);
@@ -132,11 +149,50 @@ export default function SellPage() {
             </div>
           </div>
 
-          <div className="field">
-            <label htmlFor="carName" className="label">Марка и модель</label>
-            <input id="carName" className={`input ${errors.carName ? 'is-invalid' : ''}`} placeholder="Toyota Camry 50" value={form.carName} onChange={set('carName')} autoComplete="off" />
-            {errors.carName && <span className="field__error">{errors.carName}</span>}
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="brand" className="label">Марка</label>
+              <div className="select select--full">
+                <select id="brand" className={errors.brand ? 'is-invalid' : ''} value={form.brand} onChange={onBrand}>
+                  <option value="">Выберите марку</option>
+                  {BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                  <option value={OTHER}>Другая марка</option>
+                </select>
+                <Icon name="down" size={16} />
+              </div>
+              {form.brand === OTHER && (
+                <input className={`input ${errors.brand ? 'is-invalid' : ''}`} placeholder="Напишите марку" value={form.brandOther} onChange={set('brandOther')} autoComplete="off" />
+              )}
+              {errors.brand && <span className="field__error">{errors.brand}</span>}
+            </div>
+            <div className="field">
+              <label htmlFor="model" className="label">Модель</label>
+              {form.brand === OTHER ? (
+                <input id="model" className={`input ${errors.model ? 'is-invalid' : ''}`} placeholder="Напишите модель" value={form.modelOther} onChange={set('modelOther')} autoComplete="off" />
+              ) : (
+                <>
+                  <div className="select select--full">
+                    <select id="model" className={errors.model ? 'is-invalid' : ''} value={form.model} onChange={set('model')} disabled={!form.brand}>
+                      <option value="">{form.brand ? 'Выберите модель' : 'Сначала марку'}</option>
+                      {models.map((m) => <option key={m} value={m}>{m}</option>)}
+                      {form.brand && <option value={OTHER}>Другая модель</option>}
+                    </select>
+                    <Icon name="down" size={16} />
+                  </div>
+                  {form.model === OTHER && (
+                    <input className={`input ${errors.model ? 'is-invalid' : ''}`} placeholder="Напишите модель" value={form.modelOther} onChange={set('modelOther')} autoComplete="off" />
+                  )}
+                </>
+              )}
+              {errors.model && <span className="field__error">{errors.model}</span>}
+            </div>
           </div>
+
+          <div className="field">
+            <label htmlFor="gen" className="label">Кузов / поколение <span className="muted">(необязательно)</span></label>
+            <input id="gen" className="input" placeholder="Например: 50, 70, XV40, рестайлинг" value={form.gen} onChange={set('gen')} autoComplete="off" />
+          </div>
+
 
           <div className="field-row">
             <div className="field">

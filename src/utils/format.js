@@ -1,5 +1,7 @@
 // Форматирование чисел, денег и дат под русскоязычный интерфейс (Кыргызстан).
 
+import { normalizeCar } from './carModels.js';
+
 const nf = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
 export const formatNumber = (n) => nf.format(Math.round(Number(n) || 0));
@@ -39,7 +41,11 @@ export const formatDate = (d) =>
 export const formatDateTime = (d) =>
   new Date(d).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export const carTitle = (car) => [car.brand, car.model].filter(Boolean).join(' ');
+/** «Тойота камри 50» → «Toyota Camry 50»: написание приводится к справочнику марок и моделей. */
+export const carTitle = (car) => {
+  const { brand, model } = normalizeCar(car.brand, car.model);
+  return [brand, model].filter(Boolean).join(' ');
+};
 
 /** Оставляет только цифры номера; локальный 0XXX XXX XXX → 996XXXXXXXXX. */
 export function normalizePhone(raw) {

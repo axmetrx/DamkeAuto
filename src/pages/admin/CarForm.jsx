@@ -6,12 +6,8 @@ import { getCar, getLead, saveCar, updateLead } from '../../services/api.js';
 import { formatPhone, formatUSD, normalizePhone } from '../../utils/format.js';
 import { dataUrlSizeKb, processPhoto } from '../../utils/image.js';
 import { parseVideoUrl } from '../../utils/links.js';
+import { BRANDS, modelsOf, normalizeCar, splitCarName } from '../../utils/carModels.js';
 
-const BRANDS = [
-  'Toyota', 'Lexus', 'Honda', 'Hyundai', 'Kia', 'Mercedes-Benz', 'BMW', 'Audi', 'Volkswagen', 'Nissan',
-  'Mitsubishi', 'Subaru', 'Mazda', 'Chevrolet', 'Daewoo', 'LiXiang', 'BYD', 'Zeekr', 'Geely', 'Chery',
-  'Haval', 'Tesla', 'Lada', 'Land Rover', 'Porsche',
-];
 const FUELS = ['Бензин', 'Газ / бензин', 'Дизель', 'Гибрид', 'Гибрид (EREV)', 'Электро'];
 const TRANSMISSIONS = ['Автомат', 'Механика', 'Вариатор', 'Робот'];
 const DRIVES = ['Передний', 'Задний', 'Полный'];
@@ -57,11 +53,11 @@ export default function CarForm({ id, leadId }) {
       } else if (leadId) {
         const lead = await getLead(leadId);
         if (alive && lead) {
-          const [brand, ...rest] = lead.carName.split(' ');
+          const { brand, model } = splitCarName(lead.carName);
           setForm({
             ...EMPTY,
             brand,
-            model: rest.join(' '),
+            model,
             year: lead.year || '',
             mileage: lead.mileage || '',
             ownerPrice: lead.price || '',
@@ -155,6 +151,7 @@ export default function CarForm({ id, leadId }) {
       const phone = normalizePhone(form.owner.phone);
       const saved = await saveCar({
         ...form,
+        ...normalizeCar(form.brand, form.model),
         id: id || undefined,
         owner: { name: form.owner.name.trim(), phone: phone.length === 12 ? phone : '' },
         reelUrl: form.reelUrl.trim(),
@@ -233,7 +230,8 @@ export default function CarForm({ id, leadId }) {
           </div>
           <div className="field">
             <label className="label" htmlFor="model">Модель *</label>
-            <input id="model" className="input" placeholder="Camry 70" {...bind('model')} required />
+            <input id="model" className="input" list="models" placeholder="Camry 70" {...bind('model')} required />
+            <datalist id="models">{modelsOf(form.brand).map((m) => <option key={m} value={m} />)}</datalist>
           </div>
         </div>
         <div className="field-row">
