@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import CarCard from '../components/CarCard.jsx';
 import Icon from '../components/Icon.jsx';
+import Picker from '../components/Picker.jsx';
 import { InstallBanner } from '../components/Layout.jsx';
 import { EmptyState, Loader } from '../components/ui.jsx';
 import { useApi, useSessionState, useSettings } from '../hooks/index.js';
@@ -143,54 +144,49 @@ export default function Catalog() {
         </div>
 
         <div className="cat-pick">
-          <label className="select select--full">
-            <span className="sr-only">Марка</span>
-            <select value={f.brand} onChange={(e) => set({ brand: e.target.value, model: '' })}>
-              <option value="">Все марки</option>
-              {brandOptions.length > 0 && (
-                <optgroup label="В наличии">
-                  {brandOptions.map(([b, n]) => <option key={b} value={b}>{b} ({n})</option>)}
-                </optgroup>
-              )}
-              <optgroup label="Другие марки">
-                {restBrands.map((b) => <option key={b} value={b}>{b}</option>)}
-              </optgroup>
-            </select>
-            <Icon name="down" size={16} />
-          </label>
-          <label className="select select--full">
-            <span className="sr-only">Модель</span>
-            <select value={f.model} onChange={(e) => set({ model: e.target.value })} disabled={!f.brand}>
-              <option value="">{f.brand ? 'Все модели' : 'Модель'}</option>
-              {modelOptions.length > 0 && (
-                <optgroup label="В наличии">
-                  {modelOptions.map(([m, n]) => <option key={m} value={m}>{m} ({n})</option>)}
-                </optgroup>
-              )}
-              {restModels.length > 0 && (
-                <optgroup label="Все модели">
-                  {restModels.map((m) => <option key={m} value={m}>{m}</option>)}
-                </optgroup>
-              )}
-            </select>
-            <Icon name="down" size={16} />
-          </label>
-          <label className="select select--full">
-            <span className="sr-only">Год от</span>
-            <select value={f.yearFrom} onChange={(e) => set({ yearFrom: e.target.value })}>
-              <option value="">Год от</option>
-              {years.filter((y) => !f.yearTo || y <= Number(f.yearTo)).map((y) => <option key={y} value={y}>от {y}</option>)}
-            </select>
-            <Icon name="down" size={16} />
-          </label>
-          <label className="select select--full">
-            <span className="sr-only">Год до</span>
-            <select value={f.yearTo} onChange={(e) => set({ yearTo: e.target.value })}>
-              <option value="">Год до</option>
-              {years.filter((y) => !f.yearFrom || y >= Number(f.yearFrom)).map((y) => <option key={y} value={y}>до {y}</option>)}
-            </select>
-            <Icon name="down" size={16} />
-          </label>
+          <Picker
+            title="Марка"
+            placeholder="Все марки"
+            allLabel="Все марки"
+            value={f.brand}
+            onChange={(v) => set({ brand: v, model: '' })}
+            searchable
+            searchPlaceholder="Найти марку"
+            groups={[
+              { label: 'В наличии', items: brandOptions.map(([b, n]) => ({ value: b, label: b, count: n })) },
+              { label: 'Другие марки', items: restBrands.map((b) => ({ value: b, label: b })) },
+            ].filter((g) => g.items.length)}
+          />
+          <Picker
+            title="Модель"
+            placeholder={f.brand ? 'Все модели' : 'Модель'}
+            allLabel="Все модели"
+            value={f.model}
+            onChange={(v) => set({ model: v })}
+            disabled={!f.brand}
+            searchable
+            searchPlaceholder="Найти модель"
+            groups={[
+              { label: 'В наличии', items: modelOptions.map(([m, n]) => ({ value: m, label: m, count: n })) },
+              { label: 'Все модели', items: restModels.map((m) => ({ value: m, label: m })) },
+            ].filter((g) => g.items.length)}
+          />
+          <Picker
+            title="Год от"
+            placeholder="Год от"
+            allLabel="Любой"
+            value={f.yearFrom}
+            onChange={(v) => set({ yearFrom: v })}
+            groups={[{ items: years.filter((y) => !f.yearTo || y <= Number(f.yearTo)).map((y) => ({ value: String(y), label: `от ${y}` })) }]}
+          />
+          <Picker
+            title="Год до"
+            placeholder="Год до"
+            allLabel="Любой"
+            value={f.yearTo}
+            onChange={(v) => set({ yearTo: v })}
+            groups={[{ items: years.filter((y) => !f.yearFrom || y >= Number(f.yearFrom)).map((y) => ({ value: String(y), label: `до ${y}` })) }]}
+          />
         </div>
 
         <div className="cat-filters chips chips--scroll" role="group" aria-label="Фильтры">

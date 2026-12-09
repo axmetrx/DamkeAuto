@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
+import Picker from '../components/Picker.jsx';
 import { useSettings } from '../hooks/index.js';
 import { createLead, MAX_LEAD_PHOTOS, TARIFFS } from '../services/api.js';
 import { processPhoto } from '../utils/image.js';
@@ -152,19 +153,20 @@ export default function SellPage() {
           <div className="field-row">
             <div className="field">
               <label htmlFor="brand" className="label">Марка</label>
-              <div className="select select--full">
-                <select id="brand" className={errors.brand ? 'is-invalid' : ''} value={form.brand} onChange={onBrand}>
-                  <option value="">Выберите марку</option>
-                  <optgroup label="Популярные">
-                    {POPULAR_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
-                  </optgroup>
-                  <optgroup label="Другие марки">
-                    {OTHER_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
-                  </optgroup>
-                  <option value={OTHER}>Нет в списке</option>
-                </select>
-                <Icon name="down" size={16} />
-              </div>
+              <Picker
+                title="Марка"
+                placeholder="Выберите марку"
+                value={form.brand}
+                onChange={(v) => onBrand({ target: { value: v } })}
+                invalid={Boolean(errors.brand)}
+                searchable
+                searchPlaceholder="Найти марку"
+                groups={[
+                  { label: 'Популярные', items: POPULAR_BRANDS.map((b) => ({ value: b, label: b })) },
+                  { label: 'Другие марки', items: OTHER_BRANDS.map((b) => ({ value: b, label: b })) },
+                  { items: [{ value: OTHER, label: 'Нет в списке — напишу сам' }] },
+                ]}
+              />
               {form.brand === OTHER && (
                 <input className={`input ${errors.brand ? 'is-invalid' : ''}`} placeholder="Напишите марку" value={form.brandOther} onChange={set('brandOther')} autoComplete="off" />
               )}
@@ -176,14 +178,20 @@ export default function SellPage() {
                 <input id="model" className={`input ${errors.model ? 'is-invalid' : ''}`} placeholder="Напишите модель" value={form.modelOther} onChange={set('modelOther')} autoComplete="off" />
               ) : (
                 <>
-                  <div className="select select--full">
-                    <select id="model" className={errors.model ? 'is-invalid' : ''} value={form.model} onChange={set('model')} disabled={!form.brand}>
-                      <option value="">{form.brand ? 'Выберите модель' : 'Сначала марку'}</option>
-                      {models.map((m) => <option key={m} value={m}>{m}</option>)}
-                      {form.brand && <option value={OTHER}>Нет в списке</option>}
-                    </select>
-                    <Icon name="down" size={16} />
-                  </div>
+                  <Picker
+                    title="Модель"
+                    placeholder={form.brand ? 'Выберите модель' : 'Сначала марку'}
+                    value={form.model}
+                    onChange={(v) => set('model')({ target: { value: v } })}
+                    invalid={Boolean(errors.model)}
+                    disabled={!form.brand}
+                    searchable
+                    searchPlaceholder="Найти модель"
+                    groups={[
+                      { items: models.map((m) => ({ value: m, label: m })) },
+                      { items: [{ value: OTHER, label: 'Нет в списке — напишу сам' }] },
+                    ]}
+                  />
                   {form.model === OTHER && (
                     <input className={`input ${errors.model ? 'is-invalid' : ''}`} placeholder="Напишите модель" value={form.modelOther} onChange={set('modelOther')} autoComplete="off" />
                   )}
@@ -202,13 +210,14 @@ export default function SellPage() {
           <div className="field-row">
             <div className="field">
               <label htmlFor="year" className="label">Год</label>
-              <div className="select select--full">
-                <select id="year" className={errors.year ? 'is-invalid' : ''} value={form.year} onChange={set('year')}>
-                  <option value="">—</option>
-                  {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
-                </select>
-                <Icon name="down" size={16} />
-              </div>
+              <Picker
+                title="Год выпуска"
+                placeholder="Выберите"
+                value={String(form.year || '')}
+                onChange={(v) => set('year')({ target: { value: v } })}
+                invalid={Boolean(errors.year)}
+                groups={[{ items: YEARS.map((y) => ({ value: String(y), label: String(y) })) }]}
+              />
               {errors.year && <span className="field__error">{errors.year}</span>}
             </div>
             <div className="field">
