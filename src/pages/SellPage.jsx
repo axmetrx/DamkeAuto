@@ -158,7 +158,7 @@ export default function SellPage() {
                   <optgroup label="Популярные">
                     {POPULAR_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
                   </optgroup>
-                  <optgroup label="Все марки A–Z">
+                  <optgroup label="Другие марки">
                     {OTHER_BRANDS.map((b) => <option key={b} value={b}>{b}</option>)}
                   </optgroup>
                   <option value={OTHER}>Нет в списке</option>

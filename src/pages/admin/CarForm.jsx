@@ -6,7 +6,7 @@ import { getCar, getLead, saveCar, updateLead } from '../../services/api.js';
 import { formatPhone, formatUSD, normalizePhone } from '../../utils/format.js';
 import { dataUrlSizeKb, processPhoto } from '../../utils/image.js';
 import { parseVideoUrl } from '../../utils/links.js';
-import { BRANDS, modelsOf, normalizeCar, splitCarName } from '../../utils/carModels.js';
+import { OTHER_BRANDS, POPULAR_BRANDS, modelsOf, normalizeCar, splitCarName } from '../../utils/carModels.js';
 
 const FUELS = ['Бензин', 'Газ / бензин', 'Дизель', 'Гибрид', 'Гибрид (EREV)', 'Электро'];
 const TRANSMISSIONS = ['Автомат', 'Механика', 'Вариатор', 'Робот'];
@@ -226,7 +226,7 @@ export default function CarForm({ id, leadId }) {
           <div className="field">
             <label className="label" htmlFor="brand">Марка *</label>
             <input id="brand" className="input" list="brands" placeholder="Toyota" {...bind('brand')} required />
-            <datalist id="brands">{BRANDS.map((b) => <option key={b} value={b} />)}</datalist>
+            <datalist id="brands">{[...POPULAR_BRANDS, ...OTHER_BRANDS].map((b) => <option key={b} value={b} />)}</datalist>
           </div>
           <div className="field">
             <label className="label" htmlFor="model">Модель *</label>

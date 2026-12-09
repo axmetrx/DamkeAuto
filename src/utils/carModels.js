@@ -25,8 +25,19 @@ for (const [name, aliases, models] of DATA) {
 
 /** Все марки по алфавиту. */
 export const BRANDS = DATA.map((b) => b[0]);
-/** Остальные марки (без популярных) — для второй группы в списке. */
-export const OTHER_BRANDS = BRANDS.filter((b) => !POPULAR_BRANDS.includes(b));
+/**
+ * Другие известные марки — вторая группа в списке выбора. Только настоящие автопроизводители
+ * (в полной базе много тюнинг-ателье и мелких брендов, клиентам они не нужны).
+ */
+export const OTHER_BRANDS = [
+  'Acura', 'Aito', 'Alfa Romeo', 'Aston Martin', 'Avatr', 'Bentley', 'Bestune', 'Buick', 'Cadillac', 'Chrysler',
+  'Citroen', 'Daihatsu', 'Datsun', 'Deepal', 'Denza', 'Dodge', 'Dongfeng', 'Exeed', 'FAW', 'Ferrari', 'Fiat',
+  'Ford', 'Foton', 'GAC', 'Genesis', 'GMC', 'Great Wall', 'Hongqi', 'Hummer', 'Infiniti', 'Isuzu', 'JAC',
+  'Jaecoo', 'Jaguar', 'Jeep', 'JETOUR', 'Jetta', 'Kaiyi', 'KGM', 'Lamborghini', 'Leapmotor', 'Lifan', 'Lincoln',
+  'Livan', 'Lynk & Co', 'Maserati', 'Maybach', 'McLaren', 'MG', 'Mini', 'Nio', 'Omoda', 'Opel', 'Peugeot',
+  'Polestar', 'Ravon', 'Renault', 'Rolls-Royce', 'SEAT', 'Skoda', 'Smart', 'SsangYong', 'Suzuki', 'Tank',
+  'Volvo', 'Voyah', 'Xiaomi', 'Xpeng',
+].filter((b) => BRAND_INFO.has(b) && !POPULAR_BRANDS.includes(b));
 
 /** Модели марки по алфавиту (пустой массив, если марки нет в справочнике). */
 export const modelsOf = (brand) => BRAND_INFO.get(brand)?.models.map((m) => m.name) || [];
